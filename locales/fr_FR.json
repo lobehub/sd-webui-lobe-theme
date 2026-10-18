@@ -318,6 +318,10 @@
       "studioMirror": {
         "title": "Studio, inversé",
         "desc": "Comme Studio, avec le résultat à gauche et les commandes à droite"
+      },
+      "workbench": {
+        "title": "Atelier",
+        "desc": "Sur grand écran (plus de 1600 px) : prompt, paramètres et résultat en trois colonnes ; en img2img, l'image d'entrée, le prompt au-dessus des paramètres et le résultat. Les fenêtres plus étroites passent en Studio"
       }
     }
   },

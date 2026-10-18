@@ -66,6 +66,7 @@ const Tools = memo(() => {
         parameters: t('tools.studio.parameters'),
         prompt: t('tools.studio.prompt'),
       },
+      workbench: setting.layoutPreset === 'workbench',
     });
   }, [setting.layoutPreset, i18n.language]);
 

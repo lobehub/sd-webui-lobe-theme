@@ -318,6 +318,10 @@
       "studioMirror": {
         "title": "Studio, đảo bên",
         "desc": "Như Studio, nhưng kết quả bên trái, bảng điều khiển bên phải"
+      },
+      "workbench": {
+        "title": "Workbench",
+        "desc": "Trên màn hình rộng (trên 1600 px): prompt, thông số và kết quả thành ba cột; ở img2img là ảnh đầu vào, prompt phía trên thông số, và kết quả. Cửa sổ hẹp hơn dùng Studio"
       }
     }
   },

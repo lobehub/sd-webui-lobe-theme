@@ -318,6 +318,10 @@
       "studioMirror": {
         "title": "Studio, mirrored",
         "desc": "Like Studio, with the result on the left and the controls on the right"
+      },
+      "workbench": {
+        "title": "Workbench",
+        "desc": "On wide screens (over 1600 px): prompt, parameters and result in three columns; in img2img, the input image, the prompt over the parameters, and the result. Narrower windows get Studio"
       }
     }
   },

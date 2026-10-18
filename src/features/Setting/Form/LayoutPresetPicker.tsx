@@ -52,7 +52,7 @@ const useStyles = createStyles(({ css, token }) => ({
   `,
   list: css`
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 8px;
     justify-content: flex-end;
   `,
@@ -68,7 +68,7 @@ const useStyles = createStyles(({ css, token }) => ({
     gap: 8px;
     align-items: flex-end;
 
-    max-width: 330px;
+    max-width: 440px;
   `,
 }));
 
@@ -97,6 +97,20 @@ const Thumb = memo<{ preset: Preset }>(({ preset }) => {
       </svg>
     );
   }
+  if (preset === 'workbench') {
+    // the rail, then prompt | parameters | result, as wide as the window
+    return (
+      <svg className={styles.svg} viewBox="0 0 152 96">
+        <rect fill={bg} height="96" width="152" />
+        <rect fill={block} height="88" rx="2" width="10" x="4" y="4" />
+        <rect fill={block} height="8" rx="2" width="32" x="18" y="4" />
+        <rect fill={strong} height="76" opacity="0.8" rx="2" width="32" x="18" y="16" />
+        <rect fill={block} height="88" rx="2" width="32" x="54" y="4" />
+        <rect fill={result} height="88" rx="2" width="30" x="90" y="4" />
+        <rect fill={soft} height="88" rx="2" width="24" x="124" y="4" />
+      </svg>
+    );
+  }
   const mirror = preset === 'studioMirror';
   const left = mirror ? 70 : 20;
   const right = mirror ? 20 : 70;
@@ -119,7 +133,7 @@ interface LayoutPresetPickerProps {
   value?: Preset;
 }
 
-const PRESETS: Preset[] = ['classic', 'studio', 'studioMirror'];
+const PRESETS: Preset[] = ['classic', 'studio', 'studioMirror', 'workbench'];
 
 const LayoutPresetPicker = memo<LayoutPresetPickerProps>(({ value = 'classic', onChange }) => {
   const { styles, cx } = useStyles();

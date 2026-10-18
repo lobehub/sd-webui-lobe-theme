@@ -318,6 +318,10 @@
       "studioMirror": {
         "title": "Studio, gespiegelt",
         "desc": "Wie Studio, mit dem Ergebnis links und der Steuerung rechts"
+      },
+      "workbench": {
+        "title": "Werkbank",
+        "desc": "Auf breiten Bildschirmen (über 1600 px): Prompt, Parameter und Ergebnis in drei Spalten; in img2img Eingabebild, Prompt über den Parametern und Ergebnis. Schmalere Fenster bekommen Studio"
       }
     }
   },

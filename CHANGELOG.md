@@ -6,6 +6,7 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 
 | Version | What it brought |
 | :-- | :-- |
+| [v1.7](#ltr-v17--workbench) | Workbench: a three-column layout for wide screens, with img2img's input image beside the controls and the result |
 | [v1.6](#ltr-v16--vram-mode) | VRAM mode (High, Normal, Low) without a restart; this changelog |
 | [v1.5](#ltr-v15--memory-keeper) | Memory Keeper in the System card, SeedVR2, Free RAM / Free VRAM / Free VRAM+RAM |
 | [v1.4](#ltr-v14--chaotic-seeds) | Chaotic seeds, rolled on the server per image |
@@ -14,6 +15,18 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 | [v1.1](#ltr-v11--aspect-ratios-and-image-buttons) | Aspect ratios and suggested settings, image buttons under Generate |
 | [v1.0](#ltr-v10--redux-begins) | Forge, Neo and reForge; tab bar, command palette, history, presets, LoRA tools, offline assets |
 | [Lobe Theme](#lobe-theme-original) | The original changelog, up to 3.5.4 |
+
+### LTR v1.7 · Workbench
+
+#### ✨ Features
+
+- **Workbench** layout preset, for windows over 1600 px wide (narrower ones get Studio): three columns, so the prompt never has to be switched to. txt2img: Prompt | Parameters or Extensions | Result. img2img: Input image | Prompt over Parameters or Extensions | Result, so the image going in and the image coming out sit side by side. Like Studio, nothing is moved: the input image stays in the WebUI's own block and is only placed over the first column.
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
 
 ### LTR v1.6 · VRAM mode
 

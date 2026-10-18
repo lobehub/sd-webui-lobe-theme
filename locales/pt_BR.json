@@ -318,6 +318,10 @@
       "studioMirror": {
         "title": "Estúdio, Espelhado",
         "desc": "Como Estúdio, com o resultado à esquerda e os controles à direita"
+      },
+      "workbench": {
+        "title": "Bancada",
+        "desc": "Em telas largas (acima de 1600 px): prompt, parâmetros e resultado em três colunas; no img2img, a imagem de entrada, o prompt sobre os parâmetros e o resultado. Janelas mais estreitas usam o Studio"
       }
     }
   },

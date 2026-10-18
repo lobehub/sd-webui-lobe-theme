@@ -318,6 +318,10 @@
       "studioMirror": {
         "title": "Stüdyo, aynalı",
         "desc": "Stüdyo gibi, ancak sonuç solda ve kontroller sağda"
+      },
+      "workbench": {
+        "title": "Tezgâh",
+        "desc": "Geniş ekranda (1600 px üstü): prompt, parametreler ve sonuç üç sütunda; img2img'de giriş görseli, parametrelerin üstünde prompt ve sonuç. Daha dar pencerelerde Studio"
       }
     }
   },

@@ -318,6 +318,10 @@
       "studioMirror": {
         "title": "Estudio, invertido",
         "desc": "Como Estudio, con el resultado a la izquierda y los controles a la derecha"
+      },
+      "workbench": {
+        "title": "Banco de trabajo",
+        "desc": "En pantallas anchas (más de 1600 px): prompt, parámetros y resultado en tres columnas; en img2img, la imagen de entrada, el prompt sobre los parámetros y el resultado. Las ventanas más estrechas usan Studio"
       }
     }
   },

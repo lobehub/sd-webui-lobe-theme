@@ -35,7 +35,7 @@ export interface WebuiSetting {
   i18n: I18n;
   layoutHideFooter: boolean;
   layoutImageButtonsTop: boolean;
-  layoutPreset: 'classic' | 'studio' | 'studioMirror';
+  layoutPreset: 'classic' | 'studio' | 'studioMirror' | 'workbench';
   layoutSplitPreview: boolean;
   liteAnimation: boolean;
   localAssets: boolean;
