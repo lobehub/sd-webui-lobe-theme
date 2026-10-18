@@ -64,6 +64,11 @@ ${root} #${tab}_prompt_container > .prompt-row :is(.form, .block, label, .lobe-s
 /* the WebUI's token counters float in the prompt's corner: their own size, not the prompt's */
 ${root} #${tab}_prompt_container .token-counter, ${root} #${tab}_prompt_container .token-counter * { height: auto !important; min-height: 0 !important; }
 ${root} #${tab}_prompt_container > .prompt-row textarea { height: 100% !important; max-height: none !important; }
+/* prompt sections: one box per section, each as tall as it needs; the row grows with them and the
+   column scrolls, instead of the boxes squeezed into (and spilling out of) the one prompt's height */
+${root} #${tab}_prompt_container > .prompt-row:has(.lobe-sections:not([hidden])) { flex: none; min-height: 0; }
+${root} #${tab}_prompt_container > .prompt-row:has(.lobe-sections:not([hidden])) :is(.form, .block, label, .lobe-sections):not(.token-counter, .token-counter *) { height: auto; }
+${root} #${tab}_prompt_container > .prompt-row .lobe-section textarea { height: auto !important; min-height: 64px; }
 ${root} #${tab}_render > .gap > .gradio-row > .resize-handle { display: none !important; }
 ${root} #${tab}_results {
   grid-column: 2; grid-row: 1 / span 3; min-width: 0 !important; min-height: 0; max-width: none !important;

@@ -35,6 +35,9 @@ const STYLE_ID = 'lobe-prompt-sections-style';
 const CSS = `
 .lobe-sections { display: flex; flex-direction: column; gap: 8px; }
 .lobe-sections[hidden] { display: none !important; }
+/* the box the sections sit in (Gradio's form or row) can wrap its children into columns once its height
+   is fixed (as in the Studio layouts): with the sections shown, it is one column */
+:is(.form, .prompt-row):has(> .lobe-sections:not([hidden])) { flex-direction: column !important; flex-wrap: nowrap !important; }
 .lobe-section { position: relative; display: flex; flex-direction: column; gap: 4px; }
 .lobe-section-head { display: flex; align-items: center; gap: 8px; min-height: 22px; font-size: 12px; color: var(--body-text-color-subdued); }
 .lobe-section-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lobe-section-color); flex: none; }

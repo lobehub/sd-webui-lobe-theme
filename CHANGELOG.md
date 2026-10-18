@@ -25,6 +25,7 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 #### 🐛 Bug Fixes
 
 - **Sharp corners** square the switches too, track and knob, the theme's and the extensions' (whose knobs are often drawn with `::before` / `::after`); radio dots and spinners stay round. Soft and Round are unchanged.
+- **Prompt sections in the Studio layouts**: the sections were squeezed into the height of the one prompt box, so they spilled over the negative prompt or wrapped into two columns cut off at the edge. They now stack in one column, each as tall as it needs, and the Prompt column scrolls.
 
 <div align="right">
 
