@@ -12,6 +12,7 @@ import { $, type GenTab, numberInput, readNumber, setInputValue } from '@/script
 import type { Arch } from './api';
 import { getModel } from './api';
 import { ARCH_LABEL, currentArch, presetValue } from './loraData';
+import { retryMount } from '@/scripts/whenMounted';
 
 export interface SizeToolsText {
   auto: string;
@@ -376,11 +377,10 @@ export const startSizeTools = ({ colors, text }: { colors: { border: string; fil
     drawAll();
   };
 
-  let tries = 0;
-  const mount = setInterval(() => {
-    const done = (['txt2img', 'img2img'] as GenTab[]).map((tab) => panels.some((p) => p.tab === tab) || build(tab));
-    if (done.every(Boolean) || ++tries > 60) clearInterval(mount);
-  }, 500);
+  // Gradio 6 mounts img2img when it is first opened: keep looking for it
+  const stopMount = retryMount(() =>
+    (['txt2img', 'img2img'] as GenTab[]).map((tab) => panels.some((p) => p.tab === tab) || build(tab)).every(Boolean),
+  );
 
   refreshModel().catch(() => undefined);
   // suggestions follow the model and Forge's UI preset as they change
@@ -395,7 +395,7 @@ export const startSizeTools = ({ colors, text }: { colors: { border: string; fil
   }, 1500);
 
   return () => {
-    clearInterval(mount);
+    stopMount();
     clearInterval(watch);
     style.remove();
     for (const panel of panels) panel.root.remove();

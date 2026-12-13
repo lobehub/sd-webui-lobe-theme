@@ -20,7 +20,7 @@ export const useStyles = createStyles(
           padding: 0 !important;
         }
 
-        .gap:has(#quicksettings):first-child {
+        :is(.gap, .column):has(#quicksettings):first-child {
           gap: 0;
         }
 
@@ -115,7 +115,8 @@ export const useStyles = createStyles(
         }
 
         .extra-networks {
-          .tab-nav [id*='_extra_'] {
+          .tab-nav [id*='_extra_'],
+          .tab-wrapper > [role='tablist'] [id*='_extra_'] {
             margin: 0;
           }
 
@@ -414,6 +415,7 @@ export const useStyles = createStyles(
 
           .gradio-row[id^='img2img_copy_to'],
           .gap.compact,
+          .column.compact,
           .image-buttons,
           .image_buttons_extras {
             gap: 8px !important;

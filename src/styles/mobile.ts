@@ -34,7 +34,8 @@ export default () => css`
     }
 
     #tab_settings {
-      #settings .tab-nav {
+      #settings .tab-nav,
+      #settings > .tab-wrapper {
         width: 35%;
       }
 

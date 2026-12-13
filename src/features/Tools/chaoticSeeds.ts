@@ -9,6 +9,7 @@
  */
 import { readableColor } from 'polished';
 import { $, type GenTab, setInputValue } from '@/scripts/webui';
+import { retryMount } from '@/scripts/whenMounted';
 
 export interface ChaoticSeedsText {
   digits: string;
@@ -228,14 +229,13 @@ export const startChaoticSeeds = ({
     }
   }, 1000);
 
-  let tries = 0;
-  const mount = setInterval(() => {
-    const done = (['txt2img', 'img2img'] as GenTab[]).map((tab) => panels.some((p) => p.tab === tab) || build(tab));
-    if (done.every(Boolean) || ++tries > 60) clearInterval(mount);
-  }, 500);
+  // Gradio 6 mounts img2img when it is first opened: keep looking for it
+  const stopMount = retryMount(() =>
+    (['txt2img', 'img2img'] as GenTab[]).map((tab) => panels.some((p) => p.tab === tab) || build(tab)).every(Boolean),
+  );
 
   return () => {
-    clearInterval(mount);
+    stopMount();
     clearInterval(follow);
     style.remove();
     for (const panel of panels) {

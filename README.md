@@ -30,7 +30,7 @@ English · [简体中文](./README.zh-CN.md) · [Changelog](./CHANGELOG.md) · [
 
 > \[!NOTE]
 >
-> Redux runs on Stable Diffusion WebUI Forge and Forge Classic (Neo), both on Gradio 4, and on reForge (Gradio 3.41). Plain AUTOMATIC1111 is not tested.
+> Redux runs on Stable Diffusion WebUI Forge and Forge Classic (Neo) on Gradio 4, on reForge and Neo's `gradio6` branch on Gradio 6, and on older reForge (Gradio 3.41). Plain AUTOMATIC1111 is not tested.
 
 <div align="center">
 

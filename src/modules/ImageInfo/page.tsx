@@ -2,6 +2,8 @@ import { consola } from 'consola';
 import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { whenMounted } from '@/scripts/whenMounted';
+
 import Index from './index';
 import Layout from './layout';
 
@@ -25,8 +27,10 @@ const ImageInfo = (parentId: string, containerId: string) => {
 
 export default () => {
   try {
-    ImageInfo('#html_info_txt2img', '#lobe_html_info_txt2img');
-    ImageInfo('#html_info_img2img', '#lobe_html_info_img2img');
+    // Gradio 6 mounts img2img when it is first opened
+    for (const tab of ['txt2img', 'img2img']) {
+      whenMounted(`#html_info_${tab}`, () => ImageInfo(`#html_info_${tab}`, `#lobe_html_info_${tab}`));
+    }
     consola.success('🤯 [module] inject - ImageInfo');
   } catch (error) {
     consola.error('🤯 [module] inject - ImageInfo', error);

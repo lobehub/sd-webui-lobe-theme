@@ -15,7 +15,15 @@ export default (token: Theme) => css`
     }
   }
 
-  .tab-nav {
+  /* Gradio 6 holds the tab row in a wrapper one line high: the theme's taller buttons were cut */
+  .tab-wrapper,
+  .tab-wrapper > [role='tablist'] {
+    height: auto !important;
+  }
+
+  /* the tab row: .tab-nav up to Gradio 4, a [role=tablist] in a .tab-wrapper from Gradio 5 */
+  .tab-nav,
+  .tab-wrapper > [role='tablist'] {
     gap: 8px;
     margin-bottom: 8px;
     border: none !important;
@@ -58,8 +66,29 @@ export default (token: Theme) => css`
   }
 
   #tab_settings {
-    #settings .tab-nav {
+    /* Gradio 6: the wrapper of the list takes the 15%, the list fills it */
+    #settings .tab-nav,
+    #settings > .tab-wrapper {
       width: 15%;
+    }
+
+    /* Gradio 6 measures the row and puts what does not fit into a "..." menu: in a column everything
+       fits, so the copy it measures goes (nothing measures too wide) and the list wraps like .tab-nav */
+    #settings > .tab-wrapper {
+      float: left;
+      align-items: flex-start;
+
+      > :is(.tab-container[aria-hidden='true'], .overflow-menu) {
+        display: none !important;
+      }
+
+      > [role='tablist'] {
+        flex-wrap: wrap;
+      }
+    }
+
+    #settings .tab-nav,
+    #settings > .tab-wrapper > [role='tablist'] {
 
       button {
         width: 100%;
@@ -92,6 +121,8 @@ export default (token: Theme) => css`
     }
 
     .tabitem {
+      /* Gradio 6 panels are full width: with the margin they ran under the right sidebar */
+      width: auto;
       margin-left: 15%;
     }
 

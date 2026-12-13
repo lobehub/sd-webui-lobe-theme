@@ -73,7 +73,7 @@ export default (token: Theme) => {
       }
     }
 
-    #tabs_extensions > .tabitem > .gap > .gradio-row {
+    #tabs_extensions > .tabitem > :is(.gap, .column) > .gradio-row {
       overflow: auto;
     }
 

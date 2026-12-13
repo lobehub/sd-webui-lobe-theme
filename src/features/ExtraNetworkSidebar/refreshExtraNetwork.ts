@@ -1,7 +1,8 @@
+import { tabButtons } from '@/scripts/gradioTabs';
+
 export const refreshExtraNetwork = (type: 'txt' | 'img') => {
-  const extraNetworkButton = document.querySelectorAll(
-    `#${type}2img_extra_tabs > .tab-nav > button`,
-  )[1] as HTMLButtonElement;
+  // the first extra network page (the first tab is Generation, which the theme shows in the main area)
+  const extraNetworkButton = tabButtons(document.querySelector(`#${type}2img_extra_tabs`))[1];
   extraNetworkButton?.click();
 
   const searchAll = Array.from(

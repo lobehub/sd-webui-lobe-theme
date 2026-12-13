@@ -1,6 +1,6 @@
 """VRAM mode: the memory manager's VRAM state (High, Normal, Low), changed while the WebUI runs.
 
-Forge, Forge Classic/Neo and reForge all keep it in one module global, `vram_state`, read again each time a model
+Forge, Forge Classic/Neo and reForge (ldm_patched, or comfy since its Gradio 6 port) all keep it in one module global, `vram_state`, read again each time a model
 is loaded, so setting it is enough for what is loaded next. What is loaded already stays where it is: the models
 are taken off the GPU, and the checkpoint is unloaded so its text encoder is placed again (Normal and High keep it
 on the GPU, Low in RAM). Not kept across restarts: the WebUI starts in the state its command line asks for.

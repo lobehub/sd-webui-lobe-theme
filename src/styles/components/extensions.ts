@@ -81,7 +81,8 @@ export default (token: Theme) => {
           background-color: ${token.colorSuccess};
         }
 
-        .tab-nav button {
+        .tab-nav button,
+        .tab-wrapper > [role='tablist'] button {
           &.cnet-unit-active,
           &.selected.cnet-unit-active {
             color: ${token.colorSuccess} !important;
@@ -176,6 +177,7 @@ export default (token: Theme) => {
 
           .styler,
           .gap,
+          .column,
           .form {
             gap: 16px;
           }

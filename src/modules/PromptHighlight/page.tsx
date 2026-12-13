@@ -2,6 +2,8 @@ import { consola } from 'consola';
 import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { whenMounted } from '@/scripts/whenMounted';
+
 import Index from './index';
 import Layout from './layout';
 
@@ -34,8 +36,10 @@ const PromptHighlight = (parentId: string, containerId: string) => {
 
 export default () => {
   try {
-    PromptHighlight('#txt2img_prompt', '#lobe_txt2img_prompt');
-    PromptHighlight('#img2img_prompt', '#lobe_img2img_prompt');
+    // Gradio 6 mounts img2img when it is first opened
+    for (const tab of ['txt2img', 'img2img']) {
+      whenMounted(`#${tab}_prompt`, () => PromptHighlight(`#${tab}_prompt`, `#lobe_${tab}_prompt`));
+    }
     if (window.ignore_ids_for_localization) window.ignore_ids_for_localization['lobe_highlighter'] = 'SPAN';
     consola.success('🤯 [module] inject - PromptHighlight');
   } catch (error) {

@@ -6,6 +6,7 @@
  * work as before. It follows the Generate box when the split previewer moves it.
  */
 import { $, type GenTab } from '@/scripts/webui';
+import { untilTrue } from '@/scripts/whenMounted';
 
 const TABS: GenTab[] = ['txt2img', 'img2img'];
 
@@ -33,12 +34,17 @@ export const startImageButtons = () => {
   run();
   // the split previewer moves the Generate box once the UI is up: follow it for a while
   let count = 0;
+  let stopWatch: (() => void) | undefined;
   const timer = setInterval(() => {
     run();
-    if (++count > 30) clearInterval(timer);
+    if (++count <= 30) return;
+    clearInterval(timer);
+    // Gradio 6 mounts img2img when it is first opened
+    stopWatch = untilTrue(() => run().every(Boolean));
   }, 500);
   return () => {
     clearInterval(timer);
+    stopWatch?.();
     style.remove();
   };
 };

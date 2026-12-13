@@ -154,7 +154,15 @@ export const useStyles = createStyles(
           display: none !important;
         }
 
-        .tab-nav {
+        /* Gradio 6 gives the row's wrapper one line's height: the padded row did not fit */
+        > .tab-wrapper {
+          height: auto;
+          margin-bottom: 0;
+          padding-bottom: 0;
+        }
+
+        .tab-nav,
+        .tab-wrapper > [role='tablist'] {
           align-items: center;
           margin: 0;
           padding: 16px;

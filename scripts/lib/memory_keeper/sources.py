@@ -55,9 +55,14 @@ def category_of(name):
 PARTS = (("unet", "UNet / diffusion model"), ("clip", "Text encoder (CLIP / T5)"), ("vae", "VAE"), ("clipvision", "CLIP vision"))
 
 
+# Forge and Forge Classic/Neo; reForge before its Gradio 6 port; reForge since (a vendored ComfyUI: no
+# ldm_patched, no backend). comfy goes last: only a WebUI without the other two is taken for reForge.
+MANAGERS = ("backend.memory_management", "ldm_patched.modules.model_management", "comfy.model_management")
+
+
 def manager():
-    """The memory manager of the Forge family: Forge and Forge Classic/Neo, then reForge."""
-    for path in ("backend.memory_management", "ldm_patched.modules.model_management"):
+    """The memory manager of the Forge family: Forge and Forge Classic/Neo, then reForge (old and new)."""
+    for path in MANAGERS:
         try:
             return importlib.import_module(path)
         except Exception:

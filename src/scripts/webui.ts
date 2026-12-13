@@ -3,8 +3,9 @@
  *
  * Everything here goes through what A1111, reForge, Forge and Forge Classic
  * all share - element ids, the `updateInput` helper, the paste-parameters
- * button - and was checked against Gradio 3.41 and 4.40 DOMs.
+ * button - and was checked against Gradio 3.41, 4.40 and 6 DOMs.
  */
+import { mainTabs, tabButtonFor } from './gradioTabs';
 
 export type GenTab = 'txt2img' | 'img2img';
 
@@ -173,14 +174,10 @@ export const clickSkip = (tab: GenTab = currentGenTab()) => $<HTMLButtonElement>
 
 /** Go to a top-level WebUI tab by its element id (tab_txt2img, tab_settings, ...). */
 export const selectTab = (tabId: string) => {
-  const tabs = [...app().querySelectorAll('#tabs > [id^="tab_"], #tabs > .tabitem')] as HTMLElement[];
-  const index = tabs.findIndex((tab) => tab.id === tabId);
-  const buttons = [...app().querySelectorAll('#tabs > .tab-nav button, #tabs > div > .tab-nav button')] as HTMLButtonElement[];
-  if (index >= 0 && buttons[index]) {
-    buttons[index].click();
-    return true;
-  }
-  return false;
+  const button = tabButtonFor(mainTabs(), tabId);
+  if (!button) return false;
+  button.click();
+  return true;
 };
 
 /** Insert text at the end of a prompt, with a separating comma. */

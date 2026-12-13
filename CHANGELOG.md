@@ -6,6 +6,7 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 
 | Version | What it brought |
 | :-- | :-- |
+| [v1.8](#ltr-v18--gradio-6) | Gradio 6: reForge (6.33) and Forge Neo's `gradio6` branch, with Gradio 3.41 and 4.40 kept |
 | [v1.7](#ltr-v17--workbench) | Workbench: a three-column layout for wide screens, with img2img's input image beside the controls and the result |
 | [v1.6](#ltr-v16--vram-mode) | VRAM mode (High, Normal, Low) without a restart; this changelog |
 | [v1.5](#ltr-v15--memory-keeper) | Memory Keeper in the System card, SeedVR2, Free RAM / Free VRAM / Free VRAM+RAM |
@@ -15,6 +16,22 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 | [v1.1](#ltr-v11--aspect-ratios-and-image-buttons) | Aspect ratios and suggested settings, image buttons under Generate |
 | [v1.0](#ltr-v10--redux-begins) | Forge, Neo and reForge; tab bar, command palette, history, presets, LoRA tools, offline assets |
 | [Lobe Theme](#lobe-theme-original) | The original changelog, up to 3.5.4 |
+
+### LTR v1.8 · Gradio 6
+
+#### ✨ Features
+
+- **Gradio 6**, as reForge now runs it (6.33, with a vendored ComfyUI) and Forge Neo's `gradio6` branch. Gradio 3.41 and 4.40 work as before; all three were checked in a browser against the real Gradio of each version.
+  - The tab row is found where Gradio 6 puts it (`.tab-wrapper > [role=tablist]`), and a button names its panel by `aria-controls`: the header, the Studio rail, the command palette and the Extra Network rail list every tab again, and the WebUI's own row stays hidden. Hidden, Gradio 6 no longer moves tabs into its "..." menu.
+  - Gradio 6 mounts a tab only when it is first opened (img2img, Settings, the extensions' tabs, the Lora page...). What the theme adds there (the Extra Network sidebar of img2img, prompt highlight, image info, Share, Chaotic seeds, aspect ratios, image buttons, the split previewer) now waits for it instead of giving up after start-up.
+  - Studio and Workbench lay out Gradio 6's columns (`.column`, where Gradio 4 had `.gap`); the Settings page keeps its tab list as a column.
+- **Memory Keeper** finds reForge's new memory manager (`comfy.model_management`, now that `ldm_patched` and `backend` are gone): the list, the Free buttons and VRAM mode work there again.
+
+<div align="right">
+
+[![](https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square)](#readme-top)
+
+</div>
 
 ### LTR v1.7 · Workbench
 

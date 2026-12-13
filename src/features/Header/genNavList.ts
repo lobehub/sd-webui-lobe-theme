@@ -1,15 +1,9 @@
 import { consola } from 'consola';
 
-const getNavTabs = (): HTMLDivElement[] =>
-  Array.prototype.slice.call(
-    gradioApp().querySelectorAll('#tabs > [id^="tab_"]') as NodeListOf<HTMLDivElement>,
-  );
-export const getNavButtons = (): HTMLButtonElement[] =>
-  Array.prototype.slice.call(
-    gradioApp().querySelectorAll(
-      '#tabs > .tab-nav:first-of-type button',
-    ) as NodeListOf<HTMLButtonElement>,
-  );
+import { mainTabs, panelIdOf, tabButtons } from '@/scripts/gradioTabs';
+
+/** The WebUI's own tab buttons (Gradio 6 mounts a tab's panel only once it is opened: the buttons name them). */
+export const getNavButtons = (): HTMLButtonElement[] => tabButtons(mainTabs());
 
 export type NavGroup = 'generate' | 'tools' | 'extensions' | 'system';
 
@@ -36,12 +30,12 @@ const BUILT_IN: Record<string, NavGroup> = {
 };
 
 export const genNavList = (): NavItem[] => {
-  const navList = getNavTabs();
+  const tabs = mainTabs();
   const buttons = getNavButtons();
   consola.debug('🤯 [nav] generate nav list');
   return buttons.flatMap((button, index) => {
-    const id = navList[index]?.id;
-    if (!id) return [];
+    const id = panelIdOf(button, tabs);
+    if (!id || !id.startsWith('tab_')) return [];
     // the WebUI's own label ("txt2img", "PNG Info", an extension's name)
     const label = String(button.textContent || '').trim() || id.replace(/^tab_/, '');
     return [{ group: BUILT_IN[id] || 'extensions', id, index, label }];

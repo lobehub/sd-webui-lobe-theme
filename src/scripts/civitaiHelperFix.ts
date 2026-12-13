@@ -1,6 +1,8 @@
 import { consola } from 'consola';
 import { isNumber } from 'lodash-es';
 
+import { tabButtons } from '@/scripts/gradioTabs';
+
 const TAB_PREFIX_LIST = ['txt2img', 'img2img'] as const;
 const MODEL_TYPE_LIST = [
   'textual_inversion',
@@ -259,7 +261,7 @@ export default () => {
           x = 0;
           checkDomCurrent = checkDom;
           for (const activeTabType of TAB_PREFIX_LIST) {
-            const elems = document.querySelectorAll(`#${activeTabType}_extra_tabs .tab-nav button`);
+            const elems = tabButtons(document.querySelector(`#${activeTabType}_extra_tabs`));
             if (elems) {
               for (const elem of elems) {
                 elem.removeEventListener('click', fnClick);

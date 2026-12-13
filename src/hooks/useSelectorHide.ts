@@ -1,9 +1,14 @@
 import { useEffect } from 'react';
 
-export const useSelectorHide = (selectors: string) => {
-  useEffect(() => {
-    const ele = gradioApp().querySelector(selectors) as HTMLDivElement;
-    if (!ele) return;
-    ele.style.display = 'none';
-  }, []);
+import { whenMounted } from '@/scripts/whenMounted';
+
+/** Hide an element of the WebUI, now or once it is mounted. */
+export const useSelectorHide = (selectors: string | (() => HTMLElement | null | undefined)) => {
+  useEffect(
+    () =>
+      whenMounted<HTMLElement>(selectors, (ele) => {
+        ele.style.display = 'none';
+      }),
+    [],
+  );
 };

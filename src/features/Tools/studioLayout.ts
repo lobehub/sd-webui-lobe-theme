@@ -99,8 +99,8 @@ ${root} {
 html.${MIRROR_CLASS} #tab_${tab}:not([style*="display: none"]) {
   grid-template-columns: minmax(0, 1fr) minmax(340px, var(--lobe-studio-left, 36%));
 }
-${root} > .gap, ${root} > .gap > #${tab}_toprow,
-${root} > #${tab}_render, ${root} > #${tab}_render > .gap, ${root} > #${tab}_render > .gap > .gradio-row {
+${root} > :is(.gap, .column), ${root} > :is(.gap, .column) > #${tab}_toprow,
+${root} > #${tab}_render, ${root} > #${tab}_render > :is(.gap, .column), ${root} > #${tab}_render > :is(.gap, .column) > .gradio-row {
   display: contents !important;
 }
 ${root} .lobe-studio-switch { grid-column: 1; grid-row: 1; }
@@ -121,7 +121,7 @@ ${root} #${tab}_prompt_container > .prompt-row textarea { height: 100% !importan
 ${root} #${tab}_prompt_container > .prompt-row:has(.lobe-sections:not([hidden])) { flex: none; min-height: 0; }
 ${root} #${tab}_prompt_container > .prompt-row:has(.lobe-sections:not([hidden])) :is(.form, .block, label, .lobe-sections):not(.token-counter, .token-counter *) { height: auto; }
 ${root} #${tab}_prompt_container > .prompt-row .lobe-section textarea { height: auto !important; min-height: 64px; }
-${root} #${tab}_render > .gap > .gradio-row > .resize-handle { display: none !important; }
+${root} #${tab}_render > :is(.gap, .column) > .gradio-row > .resize-handle { display: none !important; }
 ${root} #${tab}_results {
   grid-column: 2; grid-row: 1 / span 3; min-width: 0 !important; min-height: 0; max-width: none !important;
   display: flex !important; flex-direction: column; overflow: hidden auto; margin: 0 !important;
@@ -231,7 +231,7 @@ export const startStudioLayout = (options: { mirror: boolean; text: StudioText; 
       bar.append(button);
     }
     // inside the tab's first wrapper, which the grid flattens: a grid item like the rest
-    (tabRoot.querySelector(':scope > .gap') || tabRoot).prepend(bar);
+    (tabRoot.querySelector(':scope > :is(.gap, .column)') || tabRoot).prepend(bar);
     switches.push(bar);
     setters.set(tab, set);
     set(readStore()[tab] || 'prompt');
