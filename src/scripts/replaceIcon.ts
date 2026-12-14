@@ -1,4 +1,6 @@
 import { consola } from 'consola';
+
+import { untilTrue } from '@/scripts/whenMounted';
 import {
   ArchiveRestore,
   ArrowDown,
@@ -49,7 +51,7 @@ const replaceIcon = (element: HTMLElement, emoji: string[], svg: string, size: n
   }
 };
 
-export default () => {
+const replaceAll = () => {
   for (const button of document.querySelectorAll('button')) {
     replaceIcon(button, ['🖌️'], SquarePen, 16);
     replaceIcon(button, ['🗃️'], FileArchive, 16);
@@ -95,5 +97,25 @@ export default () => {
     replaceIcon(a, ['❮'], ArrowLeft, 36);
     replaceIcon(a, ['❯'], ArrowRight, 36);
   }
+};
+
+/**
+ * Swap the WebUI's emoji buttons for icons, now and as the page changes:
+ * Gradio 6 renders buttons after the theme starts and mounts tabs and
+ * accordions only when they are first opened. At most twice a second.
+ */
+export default () => {
+  replaceAll();
   consola.success('🤯 [svgIcon] replace');
+  let pending = false;
+  untilTrue(() => {
+    if (!pending) {
+      pending = true;
+      window.setTimeout(() => {
+        pending = false;
+        replaceAll();
+      }, 500);
+    }
+    return false;
+  });
 };

@@ -6,6 +6,7 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 
 | Version | What it brought |
 | :-- | :-- |
+| [v1.8.1](#ltr-v181--gradio-6-fixes) | Gradio 6 colours, icons and layout on reForge; Forge Neo's Settings page |
 | [v1.8](#ltr-v18--gradio-6) | Gradio 6: reForge (6.33) and Forge Neo's `gradio6` branch, with Gradio 3.41 and 4.40 kept |
 | [v1.7](#ltr-v17--workbench) | Workbench: a three-column layout for wide screens, with img2img's input image beside the controls and the result |
 | [v1.6](#ltr-v16--vram-mode) | VRAM mode (High, Normal, Low) without a restart; this changelog |
@@ -16,6 +17,18 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 | [v1.1](#ltr-v11--aspect-ratios-and-image-buttons) | Aspect ratios and suggested settings, image buttons under Generate |
 | [v1.0](#ltr-v10--redux-begins) | Forge, Neo and reForge; tab bar, command palette, history, presets, LoRA tools, offline assets |
 | [Lobe Theme](#lobe-theme-original) | The original changelog, up to 3.5.4 |
+
+### LTR v1.8.1 · Gradio 6 fixes
+
+#### 🐛 Fixes
+
+- **Colours on Gradio 6**: its theme sets the dark values on `:root.dark, :root .dark`, which outranked the theme's own, so reForge showed Gradio's orange and grey (Generate, sliders, fields). The theme's tokens now win in every version.
+- **Icons on Gradio 6**: the emoji buttons are swapped for icons again, also those Gradio renders after start-up or in tabs and accordions opened later.
+- **Quick Setting**: no more 280px gap under every dropdown on Gradio 6; on Forge Neo the checkpoint field no longer runs past the sidebar.
+- **Hires. fix / Refiner** on reForge: full width again, without the browser's grey button look on Gradio 6's accordion headers.
+- **Studio / Workbench**: the prompts fill their column on Gradio 6 instead of leaving a gap between them.
+- **Extra Network rail**: no ruled lines down the rail on Gradio 6.
+- **Settings page**: one layout for every WebUI. In Forge Neo's new 15em column the list was 32px wide and the category titles stood one letter per line.
 
 ### LTR v1.8 · Gradio 6
 

@@ -3,8 +3,14 @@ import { readableColor } from 'polished';
 
 export default (token: Theme) => {
   return css`
+    /* Gradio 6's theme.css sets its dark values on ":root.dark, :root .dark",
+       which outranks a bare ".dark": "html:root" keeps these on top in every
+       version (Gradio 3/4 use ":root" and ".dark"). */
     :root,
-    .dark {
+    .dark,
+    html:root,
+    html:root.dark,
+    html:root .dark {
       --primary-50: ${token.geekblue1};
       --primary-100: ${token.geekblue2};
       --primary-200: ${token.geekblue3};
@@ -208,7 +214,9 @@ export default (token: Theme) => {
       --lightbox-img-shadow: ${token.boxShadowSecondary};
     }
 
-    .dark {
+    .dark,
+    html:root.dark,
+    html:root .dark {
       --checkbox-check: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='black' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
       --radio-circle: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='black' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
     }

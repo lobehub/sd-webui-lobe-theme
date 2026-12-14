@@ -21,6 +21,12 @@ export default (token: Theme) => css`
     height: auto !important;
   }
 
+  /* Gradio 6's wrapping tab rows (overflow_behavior="wrap", as reForge's extra
+     network tabs) rule a line every 32px down their whole height */
+  .tab-wrapper > .tab-container.wrap {
+    background: none !important;
+  }
+
   /* the tab row: .tab-nav up to Gradio 4, a [role=tablist] in a .tab-wrapper from Gradio 5 */
   .tab-nav,
   .tab-wrapper > [role='tablist'] {
@@ -66,16 +72,37 @@ export default (token: Theme) => css`
   }
 
   #tab_settings {
-    /* Gradio 6: the wrapper of the list takes the 15%, the list fills it */
-    #settings .tab-nav,
-    #settings > .tab-wrapper {
-      width: 15%;
+    /* One layout for every host: the page list in a column of its own, the pages beside it.
+       Hosts each had theirs (A1111/Forge float, Forge Neo a 15em grid, reForge a 13.5em
+       float with !important margins), and the theme's 15% width inside Neo's 15em grid
+       cell left a 32px list: the category titles stood one letter per line. */
+    #settings {
+      display: grid !important;
+      grid-template-columns: minmax(180px, 15%) minmax(0, 1fr);
+      column-gap: 16px;
+      align-items: start;
+
+      &::after {
+        display: none;
+      }
+
+      > * {
+        grid-column: 2;
+        width: auto !important;
+        margin-left: 0 !important;
+      }
+
+      > :is(.tab-nav, .tab-wrapper) {
+        float: none;
+        grid-column: 1;
+        grid-row: 1 / span 1024;
+        align-self: start;
+      }
     }
 
     /* Gradio 6 measures the row and puts what does not fit into a "..." menu: in a column everything
        fits, so the copy it measures goes (nothing measures too wide) and the list wraps like .tab-nav */
     #settings > .tab-wrapper {
-      float: left;
       align-items: flex-start;
 
       > :is(.tab-container[aria-hidden='true'], .overflow-menu) {
@@ -120,11 +147,6 @@ export default (token: Theme) => css`
       }
     }
 
-    .tabitem {
-      /* Gradio 6 panels are full width: with the margin they ran under the right sidebar */
-      width: auto;
-      margin-left: 15%;
-    }
 
     #settings_search {
       margin: 0 0 var(--spacing-xl);

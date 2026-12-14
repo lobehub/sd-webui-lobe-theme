@@ -356,10 +356,16 @@ export const useStyles = createStyles(
         #txt2img_accordions,
         #img2img_accordions {
           flex-direction: column;
+          /* reForge's style.css (Gradio 6) sets flex-start and width: auto
+             !important, and Gradio 6's auto-margin centres a block narrower
+             than its column: Hires. fix / Refiner shrank to their titles */
+          align-items: stretch !important;
           padding: 0 !important;
           background: transparent !important;
 
           > div {
+            width: 100% !important;
+            margin-inline: 0 !important;
             background-color: ${token.colorBgContainer};
             border-radius: ${token.borderRadius}px !important;
           }

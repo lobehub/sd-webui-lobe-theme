@@ -2,6 +2,22 @@ import { Theme, css } from 'antd-style';
 
 export default (token: Theme) => {
   return css`
+    /* Gradio 6 makes the accordion header a <button>: drop the browser's
+       button look (grey fill, outset border) so it reads like Gradio 3/4's. */
+    button.label-wrap {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+
+      font: inherit;
+      color: inherit;
+      text-align: start;
+
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
     .label-wrap {
       transition: padding 400ms ${token.motionEaseOut};
 

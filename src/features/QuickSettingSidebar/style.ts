@@ -19,8 +19,11 @@ export const useStyles = createStyles(
 
         width: 100%;
 
+        /* No flex-grow or basis: Gradio 6 gives each block an inline basis of
+           its min_width (a dropdown's 280px), which in this column became a
+           280px-tall gap under every dropdown. */
         > * {
-          flex: 1;
+          flex: none !important;
 
           width: 100% !important;
           min-width: unset !important;
@@ -119,6 +122,22 @@ export const useStyles = createStyles(
 
         div.gradio-dropdown {
           min-width: unset !important;
+        }
+
+        /* Forge Neo puts its quick settings in rows inside #quicksettings, each block
+           only as wide as its content: the checkpoint ran past the sidebar's edge */
+        .quicksettings_row {
+          flex-wrap: wrap;
+
+          > .block {
+            flex: 1 1 180px !important;
+            min-width: 0 !important;
+            max-width: 100%;
+          }
+
+          > button.tool {
+            flex: none !important;
+          }
         }
       }
     `,
