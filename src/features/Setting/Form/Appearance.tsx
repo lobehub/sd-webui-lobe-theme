@@ -19,7 +19,6 @@ import {
   primaryColorsSwatches,
   settingColor,
 } from './data';
-import LayoutPresetPicker from './LayoutPresetPicker';
 import PalettePicker, { type Palette } from './PalettePicker';
 import ValueSlider from './ValueSlider';
 import { SettingItemGroup } from './types';
@@ -115,19 +114,6 @@ const SettingForm = memo(() => {
           desc: t('setting.language.desc'),
           label: t('setting.language.title'),
           name: 'i18n',
-        },
-        {
-          children: <LayoutPresetPicker />,
-          desc: t('setting.layoutPreset.desc'),
-          label: t('setting.layoutPreset.title'),
-          name: 'layoutPreset',
-        },
-        {
-          children: <Switch />,
-          desc: t('setting.reduceAnimation.desc'),
-          label: t('setting.reduceAnimation.title'),
-          name: 'liteAnimation',
-          valuePropName: 'checked',
         },
         {
           children: (
@@ -269,33 +255,6 @@ const SettingForm = memo(() => {
           hidden: !rawSetting.surfaceCustom,
           label: t('setting.surfaceContrast.title'),
           name: 'surfaceContrast',
-        },
-        {
-          children: (
-            <Segmented
-              options={[
-                { label: t('setting.progressBarStyle.classic'), value: 'classic' },
-                { label: t('setting.progressBarStyle.aurora'), value: 'aurora' },
-              ]}
-            />
-          ),
-          desc: t('setting.progressBarStyle.desc'),
-          label: t('setting.progressBarStyle.title'),
-          name: 'progressBarStyle',
-        },
-        {
-          children: (
-            <Select
-              options={(['off', 'glow', 'pulse', 'ambient', 'scan', 'orbit'] as const).map((value) => ({
-                label: t(`setting.resultFrameStyle.${value}` as any) as string,
-                value,
-              }))}
-              style={{ minWidth: 200 }}
-            />
-          ),
-          desc: t('setting.resultFrameStyle.desc'),
-          label: t('setting.resultFrameStyle.title'),
-          name: 'resultFrameStyle',
         },
         {
           children: (

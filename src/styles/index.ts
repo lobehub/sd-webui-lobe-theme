@@ -17,6 +17,7 @@ import slider from './components/slider';
 import table from './components/table';
 import tabs from './components/tabs';
 import mobile from './mobile';
+import motion from './motion';
 import tokens from './tokens';
 
 const GlobalStyle = createGlobalStyle(({ theme }) => [
@@ -38,6 +39,7 @@ const GlobalStyle = createGlobalStyle(({ theme }) => [
   lightboxModal(theme),
   mobile(),
   appearance(),
+  motion(),
 ]);
 
 export default GlobalStyle;

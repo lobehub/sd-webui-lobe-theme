@@ -27,7 +27,7 @@ English · [简体中文](./README.zh-CN.md) · [Changelog](./CHANGELOG.md) · [
 
 > \[!NOTE]
 >
-> Redux runs on Stable Diffusion WebUI Forge and Forge Classic (Neo) on Gradio 4, on reForge and Neo's `gradio6` branch on Gradio 6, and on older reForge (Gradio 3.41). Plain AUTOMATIC1111 is not tested. Latest: **v1.9**, see the [changelog](./CHANGELOG.md).
+> Redux runs on Stable Diffusion WebUI Forge and Forge Classic (Neo) on Gradio 4, on reForge and Neo's `gradio6` branch on Gradio 6, and on older reForge (Gradio 3.41). Plain AUTOMATIC1111 is not tested. Latest: **v1.10**, see the [changelog](./CHANGELOG.md).
 
 <div align="center">
 
@@ -141,12 +141,14 @@ CPU, RAM, GPU load, VRAM, temperature, power and free disk at a glance, with sma
 
 <img alt="Studio layout" src="./docs/redux/layout-studio.webp">
 
-**Theme Settings → Appearance → Layout preset** moves the blocks, nothing else (colours, fonts and every other setting stay):
+**Theme Settings → Layout → Layout preset** moves the blocks, nothing else (colours, fonts and every other setting stay):
 
 - **Classic**: tabs across the top, the prompt above the settings and the result.
 - **Studio** (above): the tabs become a rail of icons on the left, with the theme's buttons at its foot, and the page gets the full height. txt2img and img2img become two columns as tall as the window: the controls and the result. The controls show one thing at a time, **Prompt**, **Parameters** or **Extensions**, with **Generate** always in view.
 - **Studio, mirrored**: the same, with the result on the left.
 - **Workbench**, for wide screens (over 1600 px): three columns, so nothing has to be switched to write the prompt. txt2img: **Prompt** | **Parameters** or **Extensions** | the result. img2img: the **input image** | the prompt over the parameters | the result, so before and after sit side by side. Narrower windows get Studio.
+
+Under the presets: the **width of the control column** in Studio and Workbench, the **gap between the columns**, and for Classic whether the result column **stays in view** while the settings scroll (as in the WebUI) or scrolls with the page.
 
 Studio only lays out the WebUI's own blocks differently; nothing is moved or rebuilt, so extensions find everything where they expect it. Below 1000 px wide, and on phones, the pages fall back to the usual layout.
 
@@ -213,13 +215,23 @@ The left sidebar has three tabs: **Settings** (the WebUI's quick settings), **Pr
 
 <img align="right" width="320" alt="Aurora progress bar and Glow edge" src="./docs/redux/progress.webp">
 
-- **Aurora progress bar**: a flowing gradient with a glowing head, labelled with the step, the batch position, the percent and the ETA. Or **Classic**.
-- **Result frame**, around the image while it generates: **Glow edge** lights up as progress grows, **Pulse** sends a ring out on every step, **Ambient** glows in the live preview's colours, **Scan** sweeps a line down the image, **Orbit** sends glowing motes round the border. Or **Off**.
+All of it lives in **Theme Settings → Effects**.
+
+- **Progress bar**: **Aurora**, a flowing gradient with a glowing head; **Spectrum**, the same in calm rainbow hues; **Segmented**, one block per sampling step; **Slim**, a thin line with the numbers above it; or **Classic**. Each is labelled with the step, the batch position, the percent and the ETA (the label can be turned off), and the height goes from 4 to 40 px.
+- **Result frame**, around the image while it generates: **Glow edge** lights up as progress grows, **Rainbow** turns the whole spectrum round the image, **Pulse** sends a ring out on every step, **Ambient** glows in the live preview's colours, **Scan** sweeps a line down the image, **Orbit** sends glowing motes round the border. Or **Off**. Strength, speed and the finish ripple are adjustable.
 - The browser tab shows a progress ring, and a ✓ when a generation finishes while you are elsewhere. Notifications and sounds are under [Alerts and sound](#alerts-and-sound).
 
 Everything follows your primary colour and holds still when the system asks for reduced motion.
 
 <br clear="right"/>
+
+<img width="420" alt="Progress bars: Aurora, Spectrum, Segmented, Slim" src="./docs/redux/progress-bars.webp"> <img width="380" alt="Rainbow result frame with the Spectrum bar" src="./docs/redux/frame-rainbow.webp">
+
+<p align="center"><sub>Aurora · Spectrum · Segmented · Slim, and the Rainbow frame</sub></p>
+
+**UI animations**, in the same tab: **Full**, **Subtle** (the looping effects slow down and the small animations move less) or **Off** (nothing on the page moves, the WebUI and extensions included). The small animations are switches of their own: buttons and network cards **lift on hover**, buttons **give under a click**, accordions **slide open**, tabs **fade or slide** in.
+
+<img alt="Theme Settings, Effects tab" src="./docs/redux/effects-settings.webp">
 
 <img alt="The five result frames: Glow edge, Pulse, Ambient, Scan, Orbit" src="./docs/redux/result-frames.webp">
 
@@ -711,7 +723,7 @@ On the LoRA cards of the Extra Networks sidebar:
 
 #### `16` Progress on the Browser Tab
 
-While a generation runs, the tab icon shows a progress ring. When it finishes while you are in another tab or window, the icon gets a check mark and the title starts with ✓ until you come back. **Desktop notification** (off by default, under **Theme Settings → Tools**) also shows a system notification with the prompt and a thumbnail.
+While a generation runs, the tab icon shows a progress ring. When it finishes while you are in another tab or window, the icon gets a check mark and the title starts with ✓ until you come back. **Desktop notification** (off by default, under **Theme Settings → Alerts**) also shows a system notification with the prompt and a thumbnail.
 
 <div align="right">
 
@@ -778,6 +790,7 @@ Under **Width** and **Height**, in txt2img and img2img:
 
 - **Swap sidebars**: Quick Setting on the right, Extra Network on the left.
 - **Accordions → One at a time**: opening an accordion folds the others next to it, so a long column of extensions stays short. Folding never switches an extension off: accordions with a ticked checkbox are only folded by the theme, and a click on the title unfolds them.
+- **Layout preset**, the **control column width** (Studio, Workbench), the **column gap** and, for Classic, **keep the result in view**.
 - **Split Previewer**, **Prompt Syntax Highlighting**, **Prompt Editor** and **Image Info** (under Tools) are regular options now; they used to be experimental.
 
 <div align="right">
@@ -808,10 +821,11 @@ Folders of LoRAs, embeddings and checkpoints show as a tree: one folder per line
 
 #### `24` Progress Effects
 
-Two independent options under **Theme Settings → Appearance**:
+Under **Theme Settings → Effects**:
 
-- **Progress bar**: *Aurora* (default) is a taller bar with a flowing gradient, a moving sheen and a glowing head, labelled with the step, the batch position, the percent and the ETA ("Step 7/20 · 2/4" … "35% · ETA 00:12"). *Classic* keeps the WebUI's bar.
-- **Result frame**: an animated edge around the result box while an image is generated. *Glow edge* (default) is a slowly turning multi-coloured edge that lights up as progress grows; *Pulse* sends a ring outward on every sampling step; *Ambient* takes its colours from the live preview; *Scan* sweeps a line down the image; *Orbit* sends glowing motes round the border, one more for every eighth of the job. *Off* turns it off.
+- **Progress bar**: *Aurora* (default) is a taller bar with a flowing gradient, a moving sheen and a glowing head, labelled with the step, the batch position, the percent and the ETA ("Step 7/20 · 2/4" … "35% · ETA 00:12"). *Spectrum* is the same in seven calm rainbow hues, *Segmented* draws one block per sampling step, *Slim* is a thin line with the label above it. *Classic* keeps the WebUI's bar. **Bar height** (4 to 40 px) and the label are options.
+- **Result frame**: an animated edge around the result box while an image is generated. *Glow edge* (default) is a slowly turning multi-coloured edge that lights up as progress grows; *Pulse* sends a ring outward on every sampling step; *Ambient* takes its colours from the live preview; *Scan* sweeps a line down the image; *Orbit* sends glowing motes round the border, one more for every eighth of the job; *Rainbow* turns the whole spectrum round the frame. *Off* turns it off. **Frame strength** (50 to 150 %), **frame speed** (25 to 200 %) and the **finish ripple** are options.
+- **UI animations**: *Full*, *Subtle* or *Off*, plus lift on hover, press feedback, accordion opening and tab change (fade or slide).
 
 Both follow the primary colour (a violet when the primary colour is a grey). The step count comes from the theme's `/lobe/state` route; without it, the label shows the percent and ETA only. With the system's "reduce motion" setting on, the effects stay still.
 
@@ -1066,7 +1080,7 @@ This project is [AGPL3](./LICENSE) licensed.
 
 [back-to-top]: https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square
 [redux-version-link]: ./CHANGELOG.md
-[redux-version-shield]: https://img.shields.io/badge/redux-v1.9-369eff?labelColor=black&style=flat-square
+[redux-version-shield]: https://img.shields.io/badge/redux-v1.10-369eff?labelColor=black&style=flat-square
 [bun-link]: https://bun.sh
 [bun-shield]: https://img.shields.io/badge/-speedup%20with%20bun-black?logo=bun&style=for-the-badge
 [codespaces-link]: https://codespaces.new/sca-285/sd-webui-lobe-theme-redux

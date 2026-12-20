@@ -10,6 +10,7 @@ import { useTabItems } from './useTabItems';
 export enum SettingsTabs {
   Alerts = 'alerts',
   Appearance = 'appearance',
+  Effects = 'effects',
   Layout = 'layout',
   Sidebar = 'sidebar',
   Splash = 'splash',

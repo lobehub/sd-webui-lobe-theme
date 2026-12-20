@@ -11,11 +11,20 @@
  */
 import { bus } from './bus';
 
-export type FrameStyle = 'off' | 'glow' | 'pulse' | 'ambient' | 'scan' | 'orbit';
+export type FrameStyle = 'off' | 'glow' | 'pulse' | 'ambient' | 'scan' | 'orbit' | 'rainbow';
+export type BarStyle = 'classic' | 'aurora' | 'slim' | 'segmented' | 'spectrum';
 
 interface Options {
-  bar: 'classic' | 'aurora';
+  bar: BarStyle;
+  /** finish ripple once the job is done */
+  finish?: boolean;
   frame: FrameStyle;
+  /** 50-150 (%): how strong the frame shows */
+  intensity?: number;
+  /** show step, percent and ETA on the bar */
+  label?: boolean;
+  /** 25-200 (%): how fast the frame moves */
+  speed?: number;
 }
 
 type RGB = [number, number, number];
@@ -118,6 +127,8 @@ const updateLabel = (job: Job) => {
     const [left, right] = label.children as unknown as HTMLElement[];
     const batch = job.jobCount > 1 ? ` · ${job.jobNo + 1}/${job.jobCount}` : '';
     left.textContent = job.steps ? `Step ${job.step}/${job.steps}${batch}` : '';
+    // Segmented: one block per sampling step (at most 60, so blocks stay visible)
+    if (job.steps) div.style.setProperty('--lobe-seg', `${100 / Math.min(60, job.steps)}%`);
     right.textContent = `${Math.round(job.progress * 100)}% · ETA ${fmt(job.progress > 0 ? job.eta : undefined)}`;
   }
 };
@@ -196,13 +207,24 @@ class Frame {
   glowKey = '';
   haloAt = 0;
   last = 0;
-  still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  still =
+    (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false) ||
+    document.body.classList.contains('lobe-motion-off');
 
-  constructor(style: FrameStyle) {
+  speed = 1;
+  finish = true;
+
+  constructor(style: FrameStyle, opt: { finish?: boolean; intensity?: number; speed?: number } = {}) {
     this.style = style;
+    this.speed = Math.max(0.25, Math.min(2, (opt.speed ?? 100) / 100));
+    this.finish = opt.finish !== false;
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'lobe-frame-fx';
     Object.assign(this.canvas.style, { pointerEvents: 'none', position: 'fixed', zIndex: '40' });
+    // intensity: fainter below 100%, brighter and more saturated above
+    const k = Math.max(0.5, Math.min(1.5, (opt.intensity ?? 100) / 100));
+    this.canvas.style.opacity = String(Math.min(1, k));
+    if (k > 1) this.canvas.style.filter = `brightness(${1 + (k - 1) * 0.8}) saturate(${1 + (k - 1)})`;
     this.ctx = this.canvas.getContext('2d')!;
     this.sample.width = 8;
     this.sample.height = 8;
@@ -279,10 +301,14 @@ class Frame {
       const ctx = this.ctx;
       ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
       ctx.globalAlpha = job.done ? Math.max(0, 1 - (now - job.doneAt) / 1400) : 1;
-      const t = this.still ? 0 : now;
+      const t = this.still ? 0 : now * this.speed;
       switch (this.style) {
       case 'glow': {
       this.drawGlow(job, t);
+      break;
+      }
+      case 'rainbow': {
+      this.drawRainbow(job, t);
       break;
       }
       case 'pulse': {
@@ -305,7 +331,7 @@ class Frame {
       }
       }
       ctx.globalAlpha = 1;
-      if (job.done && !this.still) this.drawFinish(now - job.doneAt);
+      if (job.done && !this.still && this.finish) this.drawFinish(now - job.doneAt);
     }
     this.raf = requestAnimationFrame(this.frame);
   };
@@ -334,6 +360,37 @@ class Frame {
     ctx.beginPath();
     ctx.arc(hx, hy, 3.2 * d, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
+  }
+
+  /** The whole spectrum round the frame, turning; the done arc bright, the rest faint. */
+  drawRainbow(job: Job, now: number) {
+    const { d } = this.geo!;
+    const ctx = this.ctx;
+    const spin = now / 2600;
+    const K = 180;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    for (const [width, alpha] of [
+      [20 * d, 0.09],
+      [9 * d, 0.2],
+      [2.5 * d, 0.85],
+    ]) {
+      ctx.lineWidth = width;
+      for (let k = 0; k < K; k++) {
+        const u0 = k / K;
+        const done = u0 <= job.shown || job.done;
+        // one lightness and saturation for every hue, so the ring stays even
+        ctx.strokeStyle = `hsla(${Math.round(((u0 + spin) % 1) * 360)}, 85%, 66%, ${alpha * (done ? 1 : 0.2)})`;
+        const [ax, ay] = this.at(u0);
+        const [bx, by] = this.at((k + 1.2) / K);
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+      }
+    }
     ctx.restore();
   }
 
@@ -544,9 +601,14 @@ class Frame {
 
 // ------------------------------------------------------------------ wiring
 
-export const startProgressFx = ({ bar, frame: frameStyle }: Options) => {
-  document.body.classList.toggle('lobe-bar-aurora', bar === 'aurora');
-  if (bar === 'aurora') {
+const BAR_CLASSES = ['aurora', 'slim', 'segmented', 'spectrum'].map((b) => `lobe-bar-${b}`);
+
+export const startProgressFx = ({ bar, frame: frameStyle, label = true, finish, intensity, speed }: Options) => {
+  document.body.classList.remove(...BAR_CLASSES);
+  if (bar !== 'classic') document.body.classList.add(`lobe-bar-${bar}`);
+  document.body.classList.toggle('lobe-bar-nolabel', !label);
+  const labelled = bar !== 'classic' && label;
+  if (bar !== 'classic') {
     // the Aurora gradient runs from the primary colour to its neighbours
     const c = primaryColor();
     const hex = (x: RGB) => '#' + x.map((v) => v.toString(16).padStart(2, '0')).join('');
@@ -554,7 +616,7 @@ export const startProgressFx = ({ bar, frame: frameStyle }: Options) => {
     document.documentElement.style.setProperty('--lobe-aurora-1', hex(hueShift(c, -40)));
     document.documentElement.style.setProperty('--lobe-aurora-2', hex(hueShift(c, 45)));
   }
-  const frame = frameStyle === 'off' ? null : new Frame(frameStyle);
+  const frame = frameStyle === 'off' ? null : new Frame(frameStyle, { finish, intensity, speed });
   let polling = 0;
 
   const offStart = bus.on('gen:start', ({ id, tab, gallery }) => {
@@ -572,10 +634,10 @@ export const startProgressFx = ({ bar, frame: frameStyle }: Options) => {
       polling = 1;
       fetchState(job).finally(() => {
         polling = 0;
-        if (bar === 'aurora') updateLabel(job);
+        if (labelled || bar === 'segmented') updateLabel(job);
       });
     }
-    if (bar === 'aurora') updateLabel(job);
+    if (labelled || bar === 'segmented') updateLabel(job);
   });
 
   const offEnd = bus.on('gen:end', ({ id }) => {
@@ -591,6 +653,6 @@ export const startProgressFx = ({ bar, frame: frameStyle }: Options) => {
     offProgress();
     offEnd();
     frame?.stop();
-    document.body.classList.remove('lobe-bar-aurora');
+    document.body.classList.remove(...BAR_CLASSES, 'lobe-bar-nolabel');
   };
 };

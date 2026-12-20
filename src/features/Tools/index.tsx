@@ -52,8 +52,23 @@ const Tools = memo(() => {
 
   useEffect(() => {
     if (setting.progressBarStyle === 'classic' && setting.resultFrameStyle === 'off') return;
-    return startProgressFx({ bar: setting.progressBarStyle, frame: setting.resultFrameStyle });
-  }, [setting.progressBarStyle, setting.resultFrameStyle]);
+    return startProgressFx({
+      bar: setting.progressBarStyle,
+      finish: setting.resultFrameFinish,
+      frame: setting.resultFrameStyle,
+      intensity: setting.resultFrameIntensity,
+      label: setting.progressBarLabel,
+      speed: (setting.resultFrameSpeed ?? 100) * (setting.motionLevel === 'subtle' ? 0.5 : 1),
+    });
+  }, [
+    setting.progressBarStyle,
+    setting.progressBarLabel,
+    setting.resultFrameStyle,
+    setting.resultFrameFinish,
+    setting.resultFrameIntensity,
+    setting.resultFrameSpeed,
+    setting.motionLevel,
+  ]);
 
   useEffect(() => {
     if (!setting.extraNetworkFolderTree) return;

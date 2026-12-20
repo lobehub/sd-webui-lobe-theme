@@ -122,7 +122,11 @@
       "splash": "Start-up splash",
       "alerts": "Notifications",
       "sound": "Sound",
-      "statusBar": "Status bar"
+      "statusBar": "Status bar",
+      "progressBar": "Progress bar",
+      "resultFrame": "Result frame",
+      "motion": "UI animations",
+      "layoutPreset": "Layout preset"
     },
     "hideFooter": {
       "desc": "Hide the theme footer and only display the default footer of stable diffusion webui",
@@ -201,7 +205,8 @@
       "sidebar": "Sidebar",
       "tools": "Tools",
       "splash": "Splash",
-      "alerts": "Alerts"
+      "alerts": "Alerts",
+      "effects": "Effects"
     },
     "commandPalette": {
       "title": "Command palette",
@@ -295,18 +300,22 @@
     "progressBarStyle": {
       "aurora": "Aurora",
       "classic": "Classic",
-      "desc": "Aurora: a flowing gradient with a glowing head, and step, percent and ETA on the bar",
-      "title": "Progress bar"
+      "desc": "Aurora: a flowing gradient with a glowing head. Spectrum: the same in calm rainbow hues. Segmented: one block per sampling step. Slim: a thin line with the numbers above it",
+      "title": "Bar style",
+      "spectrum": "Spectrum",
+      "segmented": "Segmented",
+      "slim": "Slim"
     },
     "resultFrameStyle": {
       "ambient": "Ambient",
-      "desc": "Animated frame around the result while an image is made. Glow edge: a turning coloured edge. Pulse: a ring at every step. Ambient: the preview's own colours glow behind it. Scan: a line sweeps down. Orbit: lights circle the frame",
+      "desc": "Animated frame around the result while an image is made. Glow edge: a turning coloured edge. Rainbow: the whole spectrum turns round the frame. Pulse: a ring at every step. Ambient: the preview's own colours glow behind it. Scan: a line sweeps down. Orbit: lights circle the frame",
       "glow": "Glow edge",
       "off": "Off",
       "orbit": "Orbit",
       "pulse": "Pulse",
       "scan": "Scan",
-      "title": "Result frame"
+      "title": "Frame style",
+      "rainbow": "Rainbow"
     },
     "promptSections": {
       "title": "Prompt sections",
@@ -552,6 +561,64 @@
     "statusBarWarnTemp": {
       "title": "Hot at",
       "desc": "The temperature turns amber 10°C below this and red at it"
+    },
+    "progressBarHeight": {
+      "title": "Bar height",
+      "desc": "How tall the bar is. Below 16 px the numbers get small; Slim uses a quarter of this"
+    },
+    "progressBarLabel": {
+      "title": "Step, percent and ETA",
+      "desc": "Show the step, the percent done and the time left on the bar"
+    },
+    "resultFrameIntensity": {
+      "title": "Frame strength",
+      "desc": "Fainter below 100 %, brighter and more saturated above"
+    },
+    "resultFrameSpeed": {
+      "title": "Frame speed",
+      "desc": "How fast the frame moves"
+    },
+    "resultFrameFinish": {
+      "title": "Finish ripple",
+      "desc": "A ripple runs out from the result when the image is done"
+    },
+    "motionLevel": {
+      "title": "Animation level",
+      "desc": "Full: every effect. Subtle: the looping effects run slower and the small animations move less. Off: nothing on the page moves, the WebUI and extensions included",
+      "full": "Full",
+      "subtle": "Subtle",
+      "off": "Off"
+    },
+    "motionHoverLift": {
+      "title": "Lift on hover",
+      "desc": "Buttons and extra network cards rise a little under the mouse"
+    },
+    "motionPress": {
+      "title": "Press feedback",
+      "desc": "A button gives a little when it is clicked"
+    },
+    "motionPanels": {
+      "title": "Accordion opening",
+      "desc": "An accordion slides its content down as it opens"
+    },
+    "motionTabs": {
+      "title": "Tab change",
+      "desc": "How a tab comes into view when you switch to it",
+      "none": "Instant",
+      "fade": "Fade",
+      "slide": "Slide"
+    },
+    "studioWidth": {
+      "title": "Control column width",
+      "desc": "Width of the controls column in Studio and Workbench, in % of the window (it never goes below 340 px)"
+    },
+    "layoutGap": {
+      "title": "Column gap",
+      "desc": "Space between the columns: controls and result, or the three Workbench columns"
+    },
+    "resultSticky": {
+      "title": "Keep the result in view",
+      "desc": "Classic: the result column stays on screen while you scroll the settings, as the WebUI does. Off: it scrolls away with the page"
     }
   },
   "share": "Share",

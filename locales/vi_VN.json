@@ -122,7 +122,11 @@
       "splash": "Màn hình khởi động",
       "alerts": "Thông báo",
       "sound": "Âm báo",
-      "statusBar": "Thanh trạng thái"
+      "statusBar": "Thanh trạng thái",
+      "progressBar": "Thanh tiến trình",
+      "resultFrame": "Khung kết quả",
+      "motion": "Hiệu ứng chuyển động",
+      "layoutPreset": "Bố cục"
     },
     "hideFooter": {
       "desc": "Ẩn chân trang của theme, chỉ giữ chân trang mặc định của WebUI",
@@ -201,7 +205,8 @@
       "sidebar": "Thanh bên",
       "tools": "Công cụ",
       "splash": "Khởi động",
-      "alerts": "Thông báo"
+      "alerts": "Thông báo",
+      "effects": "Hiệu ứng"
     },
     "commandPalette": {
       "title": "Bảng lệnh",
@@ -295,18 +300,22 @@
     "progressBarStyle": {
       "aurora": "Aurora",
       "classic": "Cổ điển",
-      "desc": "Aurora: dải màu chuyển động với đầu phát sáng, hiện bước, phần trăm và ETA ngay trên thanh",
-      "title": "Thanh tiến độ"
+      "desc": "Aurora: dải màu chảy với đầu phát sáng. Spectrum: như vậy nhưng màu cầu vồng dịu. Chia ô: mỗi bước lấy mẫu một ô. Mảnh: một đường mảnh, số hiện bên trên",
+      "title": "Kiểu thanh",
+      "spectrum": "Spectrum",
+      "segmented": "Chia ô",
+      "slim": "Mảnh"
     },
     "resultFrameStyle": {
       "ambient": "Hắt sáng",
-      "desc": "Khung động quanh kết quả khi đang tạo ảnh. Viền sáng: viền nhiều màu xoay vòng. Nhịp: một vòng sóng mỗi bước. Hắt sáng: màu của ảnh xem trước tỏa ra phía sau. Quét: một đường quét từ trên xuống. Quỹ đạo: các đốm sáng chạy quanh khung",
+      "desc": "Khung động quanh kết quả trong lúc tạo ảnh. Viền sáng: viền màu xoay. Cầu vồng: cả dải màu xoay quanh khung. Nhịp: một vòng sáng mỗi bước. Ambient: màu của chính ảnh xem trước toả ra phía sau. Quét: một đường quét xuống. Quỹ đạo: đốm sáng chạy quanh khung",
       "glow": "Viền sáng",
       "off": "Tắt",
       "orbit": "Quỹ đạo",
       "pulse": "Nhịp",
       "scan": "Quét",
-      "title": "Khung kết quả"
+      "title": "Kiểu khung",
+      "rainbow": "Cầu vồng"
     },
     "promptSections": {
       "title": "Chia ô prompt",
@@ -552,6 +561,64 @@
     "statusBarWarnTemp": {
       "title": "Ngưỡng nóng",
       "desc": "Nhiệt độ chuyển vàng khi thấp hơn ngưỡng 10°C và đỏ khi chạm ngưỡng"
+    },
+    "progressBarHeight": {
+      "title": "Độ cao thanh",
+      "desc": "Độ cao của thanh. Dưới 16 px thì chữ số nhỏ lại; kiểu Mảnh dùng một phần tư số này"
+    },
+    "progressBarLabel": {
+      "title": "Bước, phần trăm và ETA",
+      "desc": "Hiện bước, phần trăm đã xong và thời gian còn lại trên thanh"
+    },
+    "resultFrameIntensity": {
+      "title": "Độ mạnh của khung",
+      "desc": "Dưới 100 % thì mờ hơn, trên 100 % thì sáng và đậm màu hơn"
+    },
+    "resultFrameSpeed": {
+      "title": "Tốc độ khung",
+      "desc": "Khung chuyển động nhanh hay chậm"
+    },
+    "resultFrameFinish": {
+      "title": "Gợn sóng khi xong",
+      "desc": "Một vòng gợn sóng lan ra từ kết quả khi ảnh xong"
+    },
+    "motionLevel": {
+      "title": "Mức hiệu ứng",
+      "desc": "Đầy đủ: mọi hiệu ứng. Nhẹ: hiệu ứng lặp chạy chậm hơn, chuyển động nhỏ đi ít hơn. Tắt: không gì trên trang chuyển động, kể cả WebUI và extension",
+      "full": "Đầy đủ",
+      "subtle": "Nhẹ",
+      "off": "Tắt"
+    },
+    "motionHoverLift": {
+      "title": "Nổi lên khi rê chuột",
+      "desc": "Nút và thẻ extra network nhích lên một chút khi rê chuột"
+    },
+    "motionPress": {
+      "title": "Phản hồi khi nhấn",
+      "desc": "Nút lún xuống một chút khi bấm"
+    },
+    "motionPanels": {
+      "title": "Mở accordion",
+      "desc": "Accordion trượt nội dung xuống khi mở"
+    },
+    "motionTabs": {
+      "title": "Chuyển tab",
+      "desc": "Cách tab hiện ra khi chuyển sang",
+      "none": "Tức thì",
+      "fade": "Mờ dần",
+      "slide": "Trượt"
+    },
+    "studioWidth": {
+      "title": "Độ rộng cột điều khiển",
+      "desc": "Độ rộng cột điều khiển trong Studio và Workbench, tính theo % cửa sổ (không nhỏ hơn 340 px)"
+    },
+    "layoutGap": {
+      "title": "Khoảng cách cột",
+      "desc": "Khoảng trống giữa các cột: điều khiển và kết quả, hoặc ba cột của Workbench"
+    },
+    "resultSticky": {
+      "title": "Giữ kết quả trong tầm nhìn",
+      "desc": "Classic: cột kết quả đứng yên trên màn hình khi cuộn phần cài đặt, như WebUI mặc định. Tắt: nó cuộn đi cùng trang"
     }
   },
   "share": "Chia sẻ",

@@ -5,6 +5,7 @@ import { Flexbox } from 'react-layout-kit';
 
 import FormAlerts from './Form/Alerts';
 import FormAppearance from './Form/Appearance';
+import FormEffects from './Form/Effects';
 import Footer from './Form/Footer';
 import FormLayout from './Form/Layout';
 import FormSidebar from './Form/Sidebar';
@@ -25,6 +26,7 @@ const Setting = memo<SettingProps>(({ open, onCancel }) => {
   const content = (
     <>
       {tab === SettingsTabs.Appearance && <FormAppearance />}
+      {tab === SettingsTabs.Effects && <FormEffects />}
       {tab === SettingsTabs.Layout && <FormLayout />}
       {tab === SettingsTabs.Sidebar && <FormSidebar />}
       {tab === SettingsTabs.Splash && <FormSplash />}

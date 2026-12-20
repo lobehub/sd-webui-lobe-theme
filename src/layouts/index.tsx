@@ -15,6 +15,7 @@ import { neutralScaleFor, primaryScaleFor } from '@/features/Setting/data';
 import { useIsDarkMode } from '@/hooks/useIsDarkMode';
 import { selectors, useAppStore } from '@/store';
 import { appearanceClasses, appearanceFontUrls, appearanceToken, appearanceVars } from '@/styles/appearance';
+import { motionClasses, motionVars } from '@/styles/motion';
 import { kitchenNeutral, kitchenPrimary } from '@/styles/kitchenColors';
 
 const GlobalLayout = memo<DivProps>(({ children }) => {
@@ -36,16 +37,28 @@ const GlobalLayout = memo<DivProps>(({ children }) => {
 
   // Appearance options: body classes for the CSS that tokens cannot reach.
   useEffect(() => {
-    const classes = appearanceClasses(setting);
+    const classes = [...appearanceClasses(setting), ...motionClasses(setting)];
     document.body.classList.forEach((c) => {
-      if (/^lobe-(corner|density|surface|color)-/.test(c) && !classes.includes(c)) document.body.classList.remove(c);
+      if (/^lobe-(corner|density|surface|color|motion|layout)-/.test(c) && !classes.includes(c)) document.body.classList.remove(c);
     });
     document.body.classList.add(...classes);
-  }, [setting.cornerStyle, setting.density, setting.surfaceStyle, setting.colorMode, setting.surfaceCustom]);
+  }, [
+    setting.cornerStyle,
+    setting.density,
+    setting.surfaceStyle,
+    setting.colorMode,
+    setting.surfaceCustom,
+    setting.motionLevel,
+    setting.motionHoverLift,
+    setting.motionPress,
+    setting.motionPanels,
+    setting.motionTabs,
+    setting.resultSticky,
+  ]);
 
   // Appearance numbers (surface sliders, font weight, icon stroke) as CSS variables.
   useEffect(() => {
-    const vars = appearanceVars(setting);
+    const vars = { ...appearanceVars(setting), ...motionVars(setting) };
     for (const name of [...document.body.style].filter((n) => n.startsWith('--lobe-'))) {
       if (!(name in vars) && !/^--lobe-(primary|secondary)$/.test(name)) document.body.style.removeProperty(name);
     }
@@ -59,6 +72,9 @@ const GlobalLayout = memo<DivProps>(({ children }) => {
     setting.surfaceContrast,
     setting.fontWeight,
     setting.iconStroke,
+    setting.progressBarHeight,
+    setting.layoutGap,
+    setting.studioWidth,
   ]);
 
   // The chosen fonts load even with "Web fonts" off: they are a deliberate choice.

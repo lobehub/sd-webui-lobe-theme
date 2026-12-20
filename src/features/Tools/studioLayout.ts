@@ -60,14 +60,14 @@ ${wb} #${tab}_results { grid-column: 3; grid-row: 1 / span 4; }`;
   const layout =
     tab === 'txt2img' ?
       `
-${wb} { grid-template-columns: minmax(300px, 28%) minmax(340px, 1fr) minmax(0, 38%); }
+${wb} { grid-template-columns: minmax(300px, calc(var(--lobe-studio-left, 36%) * 0.78)) minmax(340px, 1fr) minmax(0, 38%); }
 /* Generate spans two rows so the switch beside it keeps its own height */
 ${wb} #${tab}_actions_column { grid-column: 1; grid-row: 1 / span 2; }
 ${wb} #${tab}_prompt_container { grid-column: 1; grid-row: 3 / span 2; }
 ${wb} .lobe-studio-switch { grid-column: 2; grid-row: 1; }
 ${wb} #${tab}_settings { grid-column: 2; grid-row: 2 / span 3; }` :
       `
-${wb} { grid-template-columns: 30% minmax(340px, 1fr) minmax(0, 36%); }
+${wb} { grid-template-columns: calc(var(--lobe-studio-left, 36%) * 0.83) minmax(340px, 1fr) minmax(0, 36%); }
 ${wb} .lobe-studio-switch { grid-column: 2; grid-row: 1; }
 ${wb} #${tab}_actions_column { grid-column: 2; grid-row: 2; }
 ${wb} #${tab}_prompt_container { grid-column: 2; grid-row: 3; flex: none; max-height: 40vh; }
@@ -78,7 +78,7 @@ ${wb} :has(#mode_img2img) { position: static !important; transform: none !import
 ${any} #${tab}_settings > #mode_img2img {
   position: absolute !important; inset-block: 0; inset-inline-start: 0; z-index: 1;
   display: flex !important; flex-direction: column;
-  width: 30%; margin: 0 !important; overflow: hidden auto; padding-inline-end: 2px;
+  width: calc(var(--lobe-studio-left, 36%) * 0.83); margin: 0 !important; overflow: hidden auto; padding-inline-end: 2px;
 }`;
   return `@media (min-width: ${WORKBENCH_MIN_WIDTH}px) {${common}${layout}
 }`;
@@ -93,7 +93,7 @@ ${root} {
   display: grid !important;
   grid-template-columns: minmax(340px, var(--lobe-studio-left, 36%)) minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
-  column-gap: 16px; row-gap: 10px;
+  column-gap: var(--lobe-layout-gap, 16px); row-gap: calc(var(--lobe-layout-gap, 16px) * 0.625);
   height: calc(100vh - 32px - var(--lobe-statusbar-h, 0px)); min-height: 0; padding: 0 !important;
 }
 html.${MIRROR_CLASS} #tab_${tab}:not([style*="display: none"]) {

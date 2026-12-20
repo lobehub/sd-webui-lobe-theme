@@ -40,6 +40,7 @@ export interface WebuiSetting {
   i18n: I18n;
   /** SVG icon stroke width (lucide icons, the swapped WebUI buttons) */
   iconStroke: number;
+  layoutGap: number;
   layoutHideFooter: boolean;
   layoutImageButtonsTop: boolean;
   layoutPreset: 'classic' | 'studio' | 'studioMirror' | 'workbench';
@@ -54,17 +55,28 @@ export interface WebuiSetting {
   /** extra space around the logo, px */
   logoSpacing: number;
   logoType: 'lobe' | 'kitchen' | 'mark' | 'wordmark' | 'custom' | 'none';
+  motionHoverLift: boolean;
+  motionLevel: 'full' | 'subtle' | 'off';
+  motionPanels: boolean;
+  motionPress: boolean;
+  motionTabs: 'none' | 'fade' | 'slide';
   neutralColor: NeutralColor | undefined;
   /** start-up splash: built-in art or the image below */
   notifyError: boolean;
   notifyToast: boolean;
   notifyWhen: 'always' | 'hidden';
   primaryColor: PrimaryColor | undefined;
-  progressBarStyle: 'classic' | 'aurora';
+  progressBarHeight: number;
+  progressBarLabel: boolean;
+  progressBarStyle: 'classic' | 'aurora' | 'slim' | 'segmented' | 'spectrum';
   promptEditor: boolean;
   promptSections: boolean;
   promptTextareaType: 'scroll' | 'resizable';
-  resultFrameStyle: 'off' | 'glow' | 'pulse' | 'ambient' | 'scan' | 'orbit';
+  resultFrameFinish: boolean;
+  resultFrameIntensity: number;
+  resultFrameSpeed: number;
+  resultFrameStyle: 'off' | 'glow' | 'pulse' | 'ambient' | 'scan' | 'orbit' | 'rainbow';
+  resultSticky: boolean;
   /** second accent for duotone / aurora; undefined = the primary's complement */
   secondaryColor: string | undefined;
   sidebarExpand: boolean;
@@ -95,6 +107,7 @@ export interface WebuiSetting {
   statusBarItems: ('cpu' | 'ram' | 'gpu' | 'vram' | 'temp' | 'power' | 'disk')[];
   statusBarPosition: 'bottom' | 'floating';
   statusBarWarnTemp: number;
+  studioWidth: number;
   /** px, 0 = none */
   surfaceBlur: number;
   /** 0 none, 1 hairline, 2 strong */
@@ -146,6 +159,7 @@ export const DEFAULT_SETTING: WebuiSetting = {
   fontWeight: 400,
   i18n: 'en_US',
   iconStroke: 2,
+  layoutGap: 16,
   layoutHideFooter: false,
   layoutImageButtonsTop: true,
   layoutPreset: 'classic',
@@ -158,16 +172,27 @@ export const DEFAULT_SETTING: WebuiSetting = {
   logoSize: 100,
   logoSpacing: 0,
   logoType: 'lobe',
+  motionHoverLift: false,
+  motionLevel: 'full',
+  motionPanels: false,
+  motionPress: true,
+  motionTabs: 'none',
   neutralColor: undefined,
   notifyError: true,
   notifyToast: true,
   notifyWhen: 'hidden',
   primaryColor: undefined,
+  progressBarHeight: 26,
+  progressBarLabel: true,
   progressBarStyle: 'aurora',
   promptEditor: false,
   promptSections: true,
   promptTextareaType: 'resizable',
+  resultFrameFinish: true,
+  resultFrameIntensity: 100,
+  resultFrameSpeed: 100,
   resultFrameStyle: 'glow',
+  resultSticky: true,
   secondaryColor: undefined,
   sidebarExpand: true,
   sidebarFixedMode: 'fixed',
@@ -194,6 +219,7 @@ export const DEFAULT_SETTING: WebuiSetting = {
   statusBarItems: ['cpu', 'ram', 'gpu', 'vram', 'temp'],
   statusBarPosition: 'bottom',
   statusBarWarnTemp: 80,
+  studioWidth: 36,
   surfaceBlur: 0,
   surfaceBorder: 1,
   surfaceContrast: 30,

@@ -6,6 +6,7 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 
 | Version | What it brought |
 | :-- | :-- |
+| [v1.10](#ltr-v110--effects-and-layout-options) | An Effects tab: Spectrum, Segmented and Slim progress bars, a Rainbow result frame with strength and speed, UI animation levels; column width and gap for the layouts |
 | [v1.9](#ltr-v19--colour-modes-and-fine-tuning) | Palettes, colour modes, a second accent, Balanced density, fine-tuned surfaces, type and logo settings, start-up splash, alerts with sound, a status bar |
 | [v1.8.1](#ltr-v181--gradio-6-fixes) | Gradio 6 colours, icons and layout on reForge; Forge Neo's Settings page |
 | [v1.8](#ltr-v18--gradio-6) | Gradio 6: reForge (6.33) and Forge Neo's `gradio6` branch, with Gradio 3.41 and 4.40 kept |
@@ -18,6 +19,16 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 | [v1.1](#ltr-v11--aspect-ratios-and-image-buttons) | Aspect ratios and suggested settings, image buttons under Generate |
 | [v1.0](#ltr-v10--redux-begins) | Forge, Neo and reForge; tab bar, command palette, history, presets, LoRA tools, offline assets |
 | [Lobe Theme](#lobe-theme-original) | The original changelog, up to 3.5.4 |
+
+### LTR v1.10 · Effects and layout options
+
+#### ✨ Features
+
+- **Effects tab** in Theme Settings: the progress bar, the result frame and the UI animations in one place (they were in Appearance).
+- **Progress bar**: three more styles next to Classic and Aurora. Spectrum flows in calm rainbow hues, Segmented shows one block per sampling step, Slim is a thin line with the numbers above it. The height is adjustable (4 to 40 px) and the step, percent and ETA label can be turned off.
+- **Result frame**: Rainbow, the whole spectrum turning round the result, with the done arc bright. Every frame has a strength (50 to 150 %) and a speed (25 to 200 %), and the finish ripple can be turned off.
+- **UI animations**: a level (Full, Subtle, Off). Off stops every animation and transition of the page, the WebUI's and the extensions' included; Subtle slows the looping effects and halves the frame speed. Each small animation is a switch: buttons and network cards lift on hover, buttons give under a click, accordions slide open, tabs fade or slide in. Reduce animation moved here too.
+- **Layout** tab: the layout preset moved here, with the width of the control column for Studio and Workbench (26 to 50 %), the gap between the columns (4 to 32 px) and, for Classic, whether the result column stays in view while the settings scroll (on, as in the WebUI) or scrolls with the page.
 
 ### LTR v1.9 · Colour modes and fine-tuning
 
