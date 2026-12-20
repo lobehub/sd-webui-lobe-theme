@@ -474,8 +474,12 @@ export default () => css`
   }
 
   /* room for the status bar along the bottom */
+  body.lobe-statusbar {
+    --lobe-statusbar-h: 26px;
+  }
+
   body.lobe-statusbar #root {
     box-sizing: border-box;
-    padding-block-end: 26px;
+    padding-block-end: var(--lobe-statusbar-h);
   }
 `;

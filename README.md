@@ -14,11 +14,8 @@ English · [简体中文](./README.zh-CN.md) · [Changelog](./CHANGELOG.md) · [
 
 <!-- SHIELD GROUP -->
 
-[![][github-release-shield]][github-release-link]
-[![][discord-shield]][discord-link]
-[![][github-releasedate-shield]][github-releasedate-link]
-[![][github-action-test-shield]][github-action-test-link]
-[![][github-action-release-shield]][github-action-release-link]<br/>
+[![][redux-version-shield]][redux-version-link]
+[![][discord-shield]][discord-link]<br/>
 [![][github-contributors-shield]][github-contributors-link]
 [![][github-forks-shield]][github-forks-link]
 [![][github-stars-shield]][github-stars-link]
@@ -30,7 +27,7 @@ English · [简体中文](./README.zh-CN.md) · [Changelog](./CHANGELOG.md) · [
 
 > \[!NOTE]
 >
-> Redux runs on Stable Diffusion WebUI Forge and Forge Classic (Neo) on Gradio 4, on reForge and Neo's `gradio6` branch on Gradio 6, and on older reForge (Gradio 3.41). Plain AUTOMATIC1111 is not tested.
+> Redux runs on Stable Diffusion WebUI Forge and Forge Classic (Neo) on Gradio 4, on reForge and Neo's `gradio6` branch on Gradio 6, and on older reForge (Gradio 3.41). Plain AUTOMATIC1111 is not tested. Latest: **v1.9**, see the [changelog](./CHANGELOG.md).
 
 <div align="center">
 
@@ -49,12 +46,16 @@ The original Lobe Theme was made for AUTOMATIC1111 on Gradio 3. **Redux brings i
 
 > \[!NOTE]
 >
-> The images in these screenshots come from a random-weight test model, so they are colour noise. Everything around them is the real theme.
+> Screenshots come from test installs: some use a random-weight model, so their images are colour noise; the newer ones run on CPU with no model, so the result area is empty and the GPU readings are sample values. Everything around them is the real theme.
 
 <details>
 <summary><kbd>What's new, at a glance</kbd></summary>
 
 - [Runs on all three Forges](#runs-on-all-three-forges)
+- [Palettes and colour modes](#palettes-and-colour-modes)
+- [Start-up splash](#start-up-splash)
+- [Alerts and sound](#alerts-and-sound)
+- [Status bar](#status-bar)
 - [Layout presets: Classic and Studio](#layout-presets-classic-and-studio)
 - [Aspect ratios and suggested settings](#aspect-ratios-and-suggested-settings)
 - [Chaotic seeds](#chaotic-seeds)
@@ -74,11 +75,67 @@ The original Lobe Theme was made for AUTOMATIC1111 on Gradio 3. **Redux brings i
 
 ### Runs on all three Forges
 
-| Forge Classic (Neo) · Gradio 4 | Forge · Gradio 4 | reForge · Gradio 3.41 |
+| Forge Classic (Neo) · Gradio 4 | Forge · Gradio 4 | reForge · Gradio 6 |
 | :-: | :-: | :-: |
 | <img alt="Neo" src="./docs/redux/host-neo.webp"> | <img alt="Forge" src="./docs/redux/host-forge.webp"> | <img alt="reForge" src="./docs/redux/host-reforge.webp"> |
 
-One extension, the same theme on each. Redux follows what each WebUI has: Neo's and Forge's **UI Preset** (sd, xl, flux...), Neo's model families, Flux's **Distilled CFG Scale**, reForge's folder tree view.
+One extension, the same theme on each. Redux follows what each WebUI has: Neo's and Forge's **UI Preset** (sd, xl, flux...), Neo's model families, Flux's **Distilled CFG Scale**, reForge's folder tree view. Gradio 6 (today's reForge and Neo's `gradio6` branch) is supported alongside Gradio 4 and the older Gradio 3.41.
+
+### Palettes and colour modes
+
+<img alt="Palettes" src="./docs/redux/palettes.webp">
+
+**Theme Settings → Appearance → Palette**: fifteen ready-made looks, each an accent, a tint for the greys and a colour mode that belong together. One click, and every part can still be changed on its own below.
+
+- **Calm**: Graphite, Nordic, Mocha, Sage, Midnight, Lagoon, Rosé, Ember, Aurora, Sunset.
+- **Playful**: Rainbow, Candy, Tropical, Citrus, Synthwave.
+
+<img alt="Mocha (Tinted), Midnight (Duotone), Aurora and Rainbow (Spectrum)" src="./docs/redux/colour-modes.webp">
+
+<p align="center"><sub>Mocha · Midnight · Aurora · Rainbow</sub></p>
+
+**Colour mode** decides how much colour the page takes:
+
+- **Mono**: plain greys and one accent, as before.
+- **Tinted**: the greys of panels and borders take a little of the accent.
+- **Duotone**: a second accent for sliders, checkboxes, links and the selected tab, and a two-colour **Generate**.
+- **Aurora**: Duotone with a soft glow of both colours behind the page, seen through the panels.
+- **Spectrum**: a calm rainbow. Seven hues of the same lightness, so nothing shouts: a rainbow **Generate**, a thin line under the header and a different hue for each tab.
+
+### Start-up splash
+
+<img alt="Aurora, Mesh, Nebula, Waves, Horizon and Bokeh" src="./docs/redux/splash.webp">
+
+<p align="center"><sub>Aurora · Mesh · Nebula · Waves · Horizon · Bokeh</sub></p>
+
+**Theme Settings → Splash** puts a full-screen splash up while the WebUI starts, until the theme is ready:
+
+- **Background**, picked from previews: Aurora, Mesh, Minimal, Nebula (a star field), Waves, Horizon (a retro sun over a grid), Bokeh (drifting lights), all drawn in your colours, or **your own image** (a link or an upload, with fit and dim).
+- The logo, a **title** and **subtitle**, a loading bar, and the theme, WebUI and Gradio **versions**.
+- **Transition** on the way out: Fade, Zoom, Slide, Blur or Curtain; a **minimum time**; a click skips it; **Play preview** to try it before saving.
+
+<img alt="Splash background picker" src="./docs/redux/splash-settings.webp">
+
+Off by default. With *Reduce Animation* on, the art holds still.
+
+### Alerts and sound
+
+<img align="right" width="480" alt="Alerts settings" src="./docs/redux/alerts.webp">
+
+**Theme Settings → Alerts**, for when a txt2img or img2img job ends:
+
+- **System notification** with the first image, how many images and how long it took, and the prompt; only while you are in another tab or window, or always.
+- **In-page card** in the corner, with the image, while the page is on screen.
+- **Failed jobs** can be reported too; pressing Interrupt or Skip never is.
+- **Sound**: Chime, Bell, Soft, Pop or Arcade, made in the browser so nothing ships with the theme, or your own sound file. Volume, background-only or always, a low two-tone for failures, and buttons to try them.
+
+<br clear="right"/>
+
+### Status bar
+
+<img alt="Status bar along the bottom, and as a floating pill" src="./docs/redux/status-bar.webp">
+
+CPU, RAM, GPU load, VRAM, temperature, power and free disk at a glance, with small meters that turn amber and red. Along the bottom of the page with the GPU's name, or as a floating pill. You choose what it shows and the temperature that counts as hot. GPU load, temperature and power need an NVIDIA card (NVML).
 
 ### Layout presets: Classic and Studio
 
@@ -158,7 +215,7 @@ The left sidebar has three tabs: **Settings** (the WebUI's quick settings), **Pr
 
 - **Aurora progress bar**: a flowing gradient with a glowing head, labelled with the step, the batch position, the percent and the ETA. Or **Classic**.
 - **Result frame**, around the image while it generates: **Glow edge** lights up as progress grows, **Pulse** sends a ring out on every step, **Ambient** glows in the live preview's colours, **Scan** sweeps a line down the image, **Orbit** sends glowing motes round the border. Or **Off**.
-- The browser tab shows a progress ring, and a ✓ when a generation finishes while you are elsewhere. A desktop notification can be turned on.
+- The browser tab shows a progress ring, and a ✓ when a generation finishes while you are elsewhere. Notifications and sounds are under [Alerts and sound](#alerts-and-sound).
 
 Everything follows your primary colour and holds still when the system asks for reduced motion.
 
@@ -174,12 +231,13 @@ Everything follows your primary colour and holds still when the system asks for 
 
 **Theme Settings → Appearance**:
 
-- **Primary** and **neutral** colours: presets or any colour.
+- **Palette** and **colour mode**, above; **primary**, **second accent** and **neutral** colours: presets or any colour.
 - **Corners**: Sharp, Soft or Round.
-- **Density**: Comfortable or Compact.
-- **Surfaces**: Flat, Glass (frosted header and sidebars) or Elevated (cards with soft shadows).
+- **Density**: Compact, Balanced or Comfortable.
+- **Surfaces**: Flat, Glass (frosted header and sidebars) or Elevated (cards with soft shadows); **Fine-tune surfaces** sets opacity, blur, border, shadow and contrast yourself.
+- **Type**: font size, weight and line height; **icon stroke** for the SVG icons.
 - **Fonts**: HarmonyOS Sans, Inter, Geist, Manrope, Be Vietnam Pro; Hack, Geist Mono or JetBrains Mono for code and prompts. All ship with the theme, so they work offline.
-- **Logo**: LobeHub, Kitchen, a spark mark, a wordmark, your own image or emoji, or none.
+- **Logo**: LobeHub, Kitchen, a spark mark, a wordmark, your own image or emoji, or none; its size and spacing, with a live preview.
 - **Progress bar** and **Result frame**, above.
 
 <img alt="Three looks: sharp, compact, Inter and blue; round, glass, Manrope and purple; soft, elevated, Geist and orange in light mode" src="./docs/redux/appearance-variants.webp">
@@ -301,12 +359,13 @@ Please be aware that LobeTheme is currently under active development, and feedba
 >
 > Redux is made for Stable Diffusion WebUI Forge, Forge Classic (Neo) and reForge.
 
-#### `A` Installation via SD WebUI Extension Market
+#### `A` Install from URL in the WebUI
 
-In Stable Diffusion WebUI, you can install the Lobe Theme extension through the built-in extension market.
+The extension market lists the original Lobe Theme, not Redux. Install Redux from its URL instead:
 
-- First, open Stable Diffusion WebUI and go to the extension market. Enter "Lobe Theme" in the search box and click the search button. You will see a list of related extensions.
-- After finding the Lobe Theme extension, click the install button. The system will start downloading and installing the extension. After installation, you can find the Lobe Theme in the extension list, and it will take effect after reloading the UI.
+- Open **Extensions → Install from URL**.
+- Paste `https://github.com/sca-285/sd-webui-lobe-theme-redux.git` and press **Install**.
+- Restart the WebUI. If the original Lobe Theme is installed, turn it off first: the two cannot run together.
 
 #### `B` Clone this Repository via Git (Recommended)
 
@@ -319,7 +378,7 @@ If you prefer to manage extensions using Git, you can clone the repository to yo
 git clone "https://github.com/sca-285/sd-webui-lobe-theme-redux.git"
 ```
 
-> Once you have completed these steps, the Lobe Theme extension will be successfully installed in Stable Diffusion WebUI.
+> Restart the WebUI and Redux is in place. To update later, run `git pull` in its folder or use **Extensions → Check for updates**.
 
 <div align="right">
 
@@ -842,7 +901,7 @@ The work is done by the theme's `scripts/memory_keeper.py` at `/lobe/memory`; re
 
 - [x] 💎 **Exquisite UI Design**: Carefully designed interface with elegant appearance and smooth interactive effects.
 - [x] 🖼️ **Multiple Layout Modes**: In the dual-column mode, it achieves adjustable canvas proportions, ensuring that the generated images are always on top.
-- [x] 🌍 **Internationalization Support**: Fully supports major i18n languages and welcomes contributions on [PR](https://github.com/lobehub/sd-webui-lobe-theme/tree/main/locales).
+- [x] 🌍 **Internationalization Support**: Fully supports major i18n languages and welcomes contributions to the [locales](./locales) folder.
 
 > ✨ With continuous updates in product iterations, we hope to bring more exciting features!
 
@@ -893,8 +952,8 @@ Alternatively, you can clone it for local development. To enable hot-reloading m
 [![][bun-shield]][bun-link]
 
 ```bash
-$ git clone https://github.com/lobehub/sd-webui-lobe-theme.git
-$ cd sd-webui-lobe-theme
+$ git clone https://github.com/sca-285/sd-webui-lobe-theme-redux.git
+$ cd sd-webui-lobe-theme-redux
 $ bun install
 $ bun dev
 ```
@@ -1006,9 +1065,11 @@ This project is [AGPL3](./LICENSE) licensed.
 <!-- LINK GROUP -->
 
 [back-to-top]: https://img.shields.io/badge/-BACK_TO_TOP-151515?style=flat-square
+[redux-version-link]: ./CHANGELOG.md
+[redux-version-shield]: https://img.shields.io/badge/redux-v1.9-369eff?labelColor=black&style=flat-square
 [bun-link]: https://bun.sh
 [bun-shield]: https://img.shields.io/badge/-speedup%20with%20bun-black?logo=bun&style=for-the-badge
-[codespaces-link]: https://codespaces.new/lobehub/sd-webui-lobe-theme
+[codespaces-link]: https://codespaces.new/sca-285/sd-webui-lobe-theme-redux
 [codespaces-shield]: https://github.com/codespaces/badge.svg
 [cover]: https://gw.alipayobjects.com/zos/kitchen/8Ab%24hLJ5ur/cover.webp
 [discord-link]: https://discord.gg/AYFPHvv2jT
@@ -1029,20 +1090,20 @@ This project is [AGPL3](./LICENSE) licensed.
 [github-action-release-shield]: https://img.shields.io/github/actions/workflow/status/lobehub/sd-webui-lobe-theme/release.yml?label=release&labelColor=black&logo=githubactions&logoColor=white&style=flat-square
 [github-action-test-link]: https://github.com/actions/workflows/lobehub/sd-webui-lobe-theme/test.yml
 [github-action-test-shield]: https://img.shields.io/github/actions/workflow/status/lobehub/sd-webui-lobe-theme/test.yml?label=test&labelColor=black&logo=githubactions&logoColor=white&style=flat-square
-[github-contributors-link]: https://github.com/lobehub/sd-webui-lobe-theme/graphs/contributors
-[github-contributors-shield]: https://img.shields.io/github/contributors/lobehub/sd-webui-lobe-theme?color=c4f042&labelColor=black&style=flat-square
-[github-forks-link]: https://github.com/lobehub/sd-webui-lobe-theme/network/members
-[github-forks-shield]: https://img.shields.io/github/forks/lobehub/sd-webui-lobe-theme?color=8ae8ff&labelColor=black&style=flat-square
-[github-issues-link]: https://github.com/lobehub/sd-webui-lobe-theme/issues
-[github-issues-shield]: https://img.shields.io/github/issues/lobehub/sd-webui-lobe-theme?color=ff80eb&labelColor=black&style=flat-square
-[github-license-link]: https://github.com/lobehub/sd-webui-lobe-theme/blob/main/LICENSE
-[github-license-shield]: https://img.shields.io/github/license/lobehub/sd-webui-lobe-theme?color=white&labelColor=black&style=flat-square
-[github-release-link]: https://github.com/lobehub/sd-webui-lobe-theme/releases
-[github-release-shield]: https://img.shields.io/github/v/release/lobehub/sd-webui-lobe-theme?color=369eff&labelColor=black&logo=github&style=flat-square
-[github-releasedate-link]: https://github.com/lobehub/sd-webui-lobe-theme/releases
-[github-releasedate-shield]: https://img.shields.io/github/release-date/lobehub/sd-webui-lobe-theme?labelColor=black&style=flat-square
-[github-stars-link]: https://github.com/lobehub/sd-webui-lobe-theme/network/stargazers
-[github-stars-shield]: https://img.shields.io/github/stars/lobehub/sd-webui-lobe-theme?color=ffcb47&labelColor=black&style=flat-square
+[github-contributors-link]: https://github.com/sca-285/sd-webui-lobe-theme-redux/graphs/contributors
+[github-contributors-shield]: https://img.shields.io/github/contributors/sca-285/sd-webui-lobe-theme-redux?color=c4f042&labelColor=black&style=flat-square
+[github-forks-link]: https://github.com/sca-285/sd-webui-lobe-theme-redux/network/members
+[github-forks-shield]: https://img.shields.io/github/forks/sca-285/sd-webui-lobe-theme-redux?color=8ae8ff&labelColor=black&style=flat-square
+[github-issues-link]: https://github.com/sca-285/sd-webui-lobe-theme-redux/issues
+[github-issues-shield]: https://img.shields.io/github/issues/sca-285/sd-webui-lobe-theme-redux?color=ff80eb&labelColor=black&style=flat-square
+[github-license-link]: https://github.com/sca-285/sd-webui-lobe-theme-redux/blob/main/LICENSE
+[github-license-shield]: https://img.shields.io/github/license/sca-285/sd-webui-lobe-theme-redux?color=white&labelColor=black&style=flat-square
+[github-release-link]: https://github.com/sca-285/sd-webui-lobe-theme-redux/releases
+[github-release-shield]: https://img.shields.io/github/v/release/sca-285/sd-webui-lobe-theme-redux?color=369eff&labelColor=black&logo=github&style=flat-square
+[github-releasedate-link]: https://github.com/sca-285/sd-webui-lobe-theme-redux/releases
+[github-releasedate-shield]: https://img.shields.io/github/release-date/sca-285/sd-webui-lobe-theme-redux?labelColor=black&style=flat-square
+[github-stars-link]: https://github.com/sca-285/sd-webui-lobe-theme-redux/network/stargazers
+[github-stars-shield]: https://img.shields.io/github/stars/sca-285/sd-webui-lobe-theme-redux?color=ffcb47&labelColor=black&style=flat-square
 [lobe-assets-github]: https://github.com/lobehub/lobe-assets
 [lobe-chat]: https://github.com/lobehub/lobe-chat
 [lobe-commit]: https://github.com/lobehub/lobe-commit/tree/master/packages/lobe-commit

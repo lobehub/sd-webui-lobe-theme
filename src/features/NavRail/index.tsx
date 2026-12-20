@@ -45,7 +45,7 @@ const useStyles = createStyles(({ css, token }) => ({
     align-items: center;
 
     width: ${RAIL_WIDTH}px;
-    height: 100vh;
+    height: calc(100vh - var(--lobe-statusbar-h, 0px));
     padding: 12px 0;
 
     background: ${token.colorBgContainer};

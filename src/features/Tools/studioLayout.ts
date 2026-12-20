@@ -94,7 +94,7 @@ ${root} {
   grid-template-columns: minmax(340px, var(--lobe-studio-left, 36%)) minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
   column-gap: 16px; row-gap: 10px;
-  height: calc(100vh - 32px); min-height: 0; padding: 0 !important;
+  height: calc(100vh - 32px - var(--lobe-statusbar-h, 0px)); min-height: 0; padding: 0 !important;
 }
 html.${MIRROR_CLASS} #tab_${tab}:not([style*="display: none"]) {
   grid-template-columns: minmax(0, 1fr) minmax(340px, var(--lobe-studio-left, 36%));
@@ -134,7 +134,7 @@ html.${MIRROR_CLASS} #tab_${tab}:not([style*="display: none"]) #${tab}_results {
 ${root} #${tab}_results > .panel, ${root} #${tab}_results_panel { flex: none !important; display: flex !important; flex-direction: column; min-height: 100%; }
 ${root} #${tab}_results_panel > * { flex-shrink: 0 !important; }
 ${root} #${tab}_gallery_container { flex: none !important; height: auto !important; min-height: 0; }
-${root} #${tab}_gallery { flex: none !important; height: max(320px, calc(100vh - 72px)) !important; }
+${root} #${tab}_gallery { flex: none !important; height: max(320px, calc(100vh - 72px - var(--lobe-statusbar-h, 0px))) !important; }
 ${root} #${tab}_gallery_container:has(#iad-dock:not([style*="display: none"])) #${tab}_gallery { height: max(280px, 52vh) !important; }
 
 /* one panel at a time */

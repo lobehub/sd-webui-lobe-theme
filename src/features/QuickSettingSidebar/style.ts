@@ -3,7 +3,7 @@ import { createStyles } from 'antd-style';
 export const useStyles = createStyles(
   ({ css }, { headerHeight = 64, width }: { headerHeight?: number; width: number }) => ({
     container: css`
-      height: calc(100vh - ${headerHeight}px);
+      height: calc(100vh - ${headerHeight}px - var(--lobe-statusbar-h, 0px));
 
       ul.options {
         > li {

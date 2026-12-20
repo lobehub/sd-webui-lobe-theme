@@ -129,7 +129,7 @@ export const useStyles = createStyles(
       }
     `,
     sidebar: css`
-      height: calc(100vh - ${headerHeight}px);
+      height: calc(100vh - ${headerHeight}px - var(--lobe-statusbar-h, 0px));
     `,
   }),
 );

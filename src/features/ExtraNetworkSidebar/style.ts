@@ -362,7 +362,7 @@ export const useStyles = createStyles(
       }
     `,
     container: css`
-      height: calc(100vh - ${headerHeight}px);
+      height: calc(100vh - ${headerHeight}px - var(--lobe-statusbar-h, 0px));
     `,
     footerSlot: css`
       display: flex;

@@ -39,6 +39,7 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 #### 🐛 Fixes
 
 - No horizontal scrollbar under accordion titles on Gradio 6 (reForge): the arrow's rotated box poked past the header.
+- The status bar no longer covers the foot of the Studio / Workbench columns, the side rail and the sidebars: they end above it.
 
 ### LTR v1.8.1 · Gradio 6 fixes
 
