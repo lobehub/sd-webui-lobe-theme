@@ -5,7 +5,13 @@ export default (token: Theme) => {
     /* Gradio 6 makes the accordion header a <button>: drop the browser's
        button look (grey fill, outset border) so it reads like Gradio 3/4's. */
     button.label-wrap {
+      box-sizing: border-box;
       width: 100%;
+      /* Gradio 6's accordions scroll sideways: the arrow's rotated box poked 3px past
+         the header and showed a horizontal scrollbar under each title in reForge */
+      overflow: clip;
+      min-width: 0 !important;
+      max-width: 100%;
       margin: 0;
       padding: 0;
 

@@ -74,6 +74,12 @@ export const createSettings: StateCreator<Store, [['zustand/devtools', never]], 
     if (!webuiSetting || Object.keys(setting).some((key) => (webuiSetting as any)[key] !== (setting as any)[key])) {
       postSetting(setting);
     }
+    // the start-up splash runs before the server answers: it reads this copy
+    try {
+      localStorage.setItem(SETTING_KEY, JSON.stringify(setting));
+    } catch {
+      // full (a large uploaded splash image): the splash keeps its last copy
+    }
     set(() => ({ setting }), false, 'onLoadSetting');
     consola.success('🤯 [setting] loaded');
   },

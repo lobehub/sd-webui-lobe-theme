@@ -2,6 +2,7 @@ import { consola } from 'consola';
 import { createRoot } from 'react-dom/client';
 
 import Page from './app/page';
+import { startSplash } from './features/Splash';
 
 if (window.global === undefined) window.global = window;
 
@@ -25,6 +26,12 @@ const mount = () => {
 };
 
 if (!skipLoad) {
+  // first, before anything else has to load: the start-up splash, if it is on
+  try {
+    startSplash();
+  } catch (error) {
+    consola.error('🤯 [splash]', error);
+  }
   // Loaded through a dynamic import (see entry.ts), so the document may
   // already be parsed by the time this runs.
   if (document.readyState === 'loading') {

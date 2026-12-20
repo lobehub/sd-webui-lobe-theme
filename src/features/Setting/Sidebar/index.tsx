@@ -8,9 +8,11 @@ import SidebarLayout from './SidebarLayout';
 import { useTabItems } from './useTabItems';
 
 export enum SettingsTabs {
+  Alerts = 'alerts',
   Appearance = 'appearance',
   Layout = 'layout',
   Sidebar = 'sidebar',
+  Splash = 'splash',
   Tools = 'tools',
 }
 

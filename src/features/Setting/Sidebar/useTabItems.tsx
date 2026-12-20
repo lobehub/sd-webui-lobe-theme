@@ -1,5 +1,5 @@
 import { Icon } from '@lobehub/ui';
-import { Brush, Layout, PanelRight, Wrench } from 'lucide-react';
+import { Bell, Brush, Layout, PanelRight, Sparkles, Wrench } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { SettingsTabs } from '@/features/Setting/Sidebar/index';
@@ -19,6 +19,8 @@ export const useTabItems = () => {
       key: SettingsTabs.Sidebar,
       label: t('setting.tab.sidebar'),
     },
+    { icon: <Icon icon={Sparkles} />, key: SettingsTabs.Splash, label: t('setting.tab.splash') },
+    { icon: <Icon icon={Bell} />, key: SettingsTabs.Alerts, label: t('setting.tab.alerts') },
     { icon: <Icon icon={Wrench} />, key: SettingsTabs.Tools, label: t('setting.tab.tools') },
   ];
 };

@@ -118,7 +118,11 @@
       "promptTextarea": "Prompt Textbox",
       "quickSettingSidebar": "Quick Setting Sidebar",
       "theme": "Theme Settings",
-      "tools": "Tools"
+      "tools": "Tools",
+      "splash": "Start-up splash",
+      "alerts": "Notifications",
+      "sound": "Sound",
+      "statusBar": "Status bar"
     },
     "hideFooter": {
       "desc": "Hide the theme footer and only display the default footer of stable diffusion webui",
@@ -135,7 +139,8 @@
     "logoType": {
       "desc": "Logo Type",
       "preview": "Preview",
-      "title": "Logo Type"
+      "title": "Logo Type",
+      "previewDesc": "Live preview: the header logo and the rail's compact mark"
     },
     "neutralColor": {
       "desc": "Tint of the greys used for backgrounds and borders. Pick a preset, or any tint with Custom.",
@@ -194,7 +199,9 @@
       "experimental": "Experimental",
       "layout": "Layout",
       "sidebar": "Sidebar",
-      "tools": "Tools"
+      "tools": "Tools",
+      "splash": "Splash",
+      "alerts": "Alerts"
     },
     "commandPalette": {
       "title": "Command palette",
@@ -217,8 +224,8 @@
       "desc": "A progress ring on the tab icon while generating, and a check mark when a background tab finishes"
     },
     "notification": {
-      "title": "Desktop notification",
-      "desc": "Notify when a generation finishes while the page is in the background (the browser asks for permission)"
+      "title": "System notification",
+      "desc": "A notification from the browser when a txt2img / img2img job ends, with the first image, the time it took and the prompt (the browser asks for permission)"
     },
     "localAssets": {
       "title": "Local assets",
@@ -248,8 +255,9 @@
     "density": {
       "compact": "Compact",
       "comfortable": "Comfortable",
-      "desc": "Compact tightens tabs, accordions, fields and spacing so more fits on screen",
-      "title": "Density"
+      "desc": "Compact tightens tabs, accordions, fields and spacing so more fits on screen; Balanced sits between it and Comfortable",
+      "title": "Density",
+      "balanced": "Balanced"
     },
     "surfaceStyle": {
       "desc": "Flat: plain panels. Glass: frosted, translucent header and sidebars. Elevated: cards with soft shadows",
@@ -323,6 +331,227 @@
         "title": "Workbench",
         "desc": "On wide screens (over 1600 px): prompt, parameters and result in three columns; in img2img, the input image, the prompt over the parameters, and the result. Narrower windows get Studio"
       }
+    },
+    "palette": {
+      "title": "Palette",
+      "desc": "Accent, greys and colour mode in one click",
+      "graphite": "Graphite",
+      "nordic": "Nordic",
+      "mocha": "Mocha",
+      "sage": "Sage",
+      "midnight": "Midnight",
+      "lagoon": "Lagoon",
+      "rose": "Rosé",
+      "ember": "Ember",
+      "aurora": "Aurora",
+      "sunset": "Sunset",
+      "rainbow": "Rainbow",
+      "candy": "Candy",
+      "tropical": "Tropical",
+      "citrus": "Citrus",
+      "synthwave": "Synthwave"
+    },
+    "colorMode": {
+      "title": "Colour mode",
+      "desc": "Mono: plain greys. Tinted: greys take on the accent. Duotone: adds a second accent. Aurora: duotone with a soft glow behind the page. Spectrum: a calm rainbow, every tab its own hue",
+      "mono": "Mono",
+      "tinted": "Tinted",
+      "duotone": "Duotone",
+      "aurora": "Aurora",
+      "spectrum": "Spectrum"
+    },
+    "secondaryColor": {
+      "title": "Second accent",
+      "desc": "The second colour of Duotone and Aurora. Unset: the primary's complement"
+    },
+    "surfaceCustom": {
+      "title": "Fine-tune surfaces",
+      "desc": "Set the panels' opacity, blur, border, shadow and contrast yourself, over the surface style"
+    },
+    "surfaceOpacity": {
+      "title": "Opacity",
+      "desc": "How solid panels are; lower lets the page behind show through"
+    },
+    "surfaceBlur": {
+      "title": "Blur",
+      "desc": "Frosted-glass blur behind panels, header and sidebars (0 = none)"
+    },
+    "surfaceBorder": {
+      "title": "Border",
+      "desc": "0 none, 1 hairline, 2 strong"
+    },
+    "surfaceShadow": {
+      "title": "Shadow",
+      "desc": "0 none to 3 deep"
+    },
+    "surfaceContrast": {
+      "title": "Contrast",
+      "desc": "How far panels and their borders stand out from the page"
+    },
+    "fontSize": {
+      "title": "Font size",
+      "desc": "Base text size; headings, labels and Gradio's text follow"
+    },
+    "fontWeight": {
+      "title": "Font weight",
+      "desc": "Weight of body text"
+    },
+    "lineHeight": {
+      "title": "Line height",
+      "desc": "Space between lines of text"
+    },
+    "logoSize": {
+      "title": "Logo size",
+      "desc": "Size of the logo in the header and the rail"
+    },
+    "logoSpacing": {
+      "title": "Logo spacing",
+      "desc": "Space around the logo"
+    },
+    "iconStroke": {
+      "title": "Icon stroke",
+      "desc": "Line weight of the SVG icons"
+    },
+    "splashEnabled": {
+      "title": "Start-up splash",
+      "desc": "A full-screen splash while the WebUI starts, until the theme is ready. Changes show from the next start"
+    },
+    "splashBackground": {
+      "title": "Background",
+      "desc": "Built-in art in your primary and second accent colours, or your own image",
+      "aurora": "Aurora",
+      "mesh": "Mesh",
+      "minimal": "Minimal",
+      "nebula": "Nebula",
+      "waves": "Waves",
+      "horizon": "Horizon",
+      "bokeh": "Bokeh",
+      "image": "Image"
+    },
+    "splashImage": {
+      "title": "Image",
+      "desc": "A URL, or upload one (resized to 1920px and kept in the theme's settings)",
+      "uploaded": "Uploaded image"
+    },
+    "splashImageFit": {
+      "title": "Fit",
+      "cover": "Fill",
+      "contain": "Whole image"
+    },
+    "splashDim": {
+      "title": "Dim",
+      "desc": "Darkens the background so the title stays readable"
+    },
+    "splashTransition": {
+      "title": "Transition",
+      "desc": "How the splash leaves",
+      "fade": "Fade",
+      "zoom": "Zoom",
+      "slide": "Slide up",
+      "blur": "Blur",
+      "curtain": "Curtain"
+    },
+    "splashMinTime": {
+      "title": "Minimum time",
+      "desc": "Keep the splash up at least this long, even when the WebUI is quicker. A click skips it"
+    },
+    "splashTitle": {
+      "title": "Title",
+      "desc": "Empty: Stable Diffusion"
+    },
+    "splashSubtitle": {
+      "title": "Subtitle",
+      "desc": "A line under the title (optional)"
+    },
+    "splashShowLogo": {
+      "title": "Logo",
+      "desc": "The logo chosen in Appearance"
+    },
+    "splashShowVersion": {
+      "title": "Version info",
+      "desc": "Lobe Theme Redux's version, and the WebUI's and Gradio's when known"
+    },
+    "splashPreview": {
+      "title": "Preview",
+      "desc": "Plays the splash with the settings above, before saving",
+      "button": "Play preview"
+    },
+    "notifyWhen": {
+      "title": "When",
+      "desc": "Only while you are in another tab or window, or always",
+      "hidden": "In the background",
+      "always": "Always"
+    },
+    "notifyError": {
+      "title": "Failed jobs",
+      "desc": "Also tell me when a job fails (not when you press Interrupt or Skip)"
+    },
+    "notifyToast": {
+      "title": "In-page card",
+      "desc": "A small card in the corner, with the image, while the page is on screen"
+    },
+    "soundEnabled": {
+      "title": "Sound",
+      "desc": "Play a sound when a job ends"
+    },
+    "soundName": {
+      "title": "Which sound",
+      "desc": "Made in the browser, no files needed; or your own file",
+      "chime": "Chime",
+      "bell": "Bell",
+      "soft": "Soft",
+      "pop": "Pop",
+      "arcade": "Arcade",
+      "custom": "Own file"
+    },
+    "soundCustomUrl": {
+      "title": "Sound file",
+      "desc": "A link to an .mp3, .ogg or .wav, e.g. /file=C:/sounds/done.mp3"
+    },
+    "soundVolume": {
+      "title": "Volume",
+      "desc": "How loud the sound plays"
+    },
+    "soundWhen": {
+      "title": "When",
+      "desc": "Only while you are in another tab or window, or always",
+      "hidden": "In the background",
+      "always": "Always"
+    },
+    "soundError": {
+      "title": "Failed jobs",
+      "desc": "A low two-tone when a job fails"
+    },
+    "soundPreview": {
+      "title": "Try it",
+      "desc": "Play the chosen sound",
+      "done": "Done",
+      "error": "Failed"
+    },
+    "statusBar": {
+      "title": "Status bar",
+      "desc": "CPU, RAM, GPU load, VRAM and temperature at a glance (GPU load, temperature and power need an NVIDIA card)"
+    },
+    "statusBarPosition": {
+      "title": "Position",
+      "desc": "Along the bottom of the page, or a small floating pill",
+      "bottom": "Bottom",
+      "floating": "Floating"
+    },
+    "statusBarItems": {
+      "title": "Show",
+      "desc": "What the bar shows, in this order",
+      "cpu": "CPU",
+      "ram": "RAM",
+      "gpu": "GPU load",
+      "vram": "VRAM",
+      "temp": "Temperature",
+      "power": "Power",
+      "disk": "Disk"
+    },
+    "statusBarWarnTemp": {
+      "title": "Hot at",
+      "desc": "The temperature turns amber 10°C below this and red at it"
     }
   },
   "share": "Share",
@@ -515,7 +744,10 @@
       "triggerWords": "Add trigger words"
     },
     "notify": {
-      "done": "Generation finished"
+      "done": "Generation finished",
+      "error": "Generation failed",
+      "images": "images",
+      "seconds": "s"
     },
     "size": {
       "ratio": "Ratio",
@@ -546,5 +778,13 @@
       "parameters": "Parameters",
       "extensions": "Extensions"
     }
+  },
+  "statusBar": {
+    "temp": "Temp",
+    "power": "Power",
+    "disk": "Disk",
+    "free": "free",
+    "waiting": "Reading…",
+    "noGpu": "No GPU found"
   }
 }

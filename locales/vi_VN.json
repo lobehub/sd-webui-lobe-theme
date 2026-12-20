@@ -118,7 +118,11 @@
       "promptTextarea": "Ô prompt",
       "quickSettingSidebar": "Thanh cài đặt nhanh",
       "theme": "Cài đặt theme",
-      "tools": "Công cụ"
+      "tools": "Công cụ",
+      "splash": "Màn hình khởi động",
+      "alerts": "Thông báo",
+      "sound": "Âm báo",
+      "statusBar": "Thanh trạng thái"
     },
     "hideFooter": {
       "desc": "Ẩn chân trang của theme, chỉ giữ chân trang mặc định của WebUI",
@@ -135,7 +139,8 @@
     "logoType": {
       "desc": "Kiểu logo",
       "preview": "Xem trước",
-      "title": "Kiểu logo"
+      "title": "Kiểu logo",
+      "previewDesc": "Xem trước trực tiếp: logo ở header và logo gọn ở thanh bên"
     },
     "neutralColor": {
       "desc": "Tông của các màu xám dùng cho nền và viền. Chọn màu có sẵn, hoặc bất kỳ tông nào với Tùy chỉnh.",
@@ -194,7 +199,9 @@
       "experimental": "Thử nghiệm",
       "layout": "Bố cục",
       "sidebar": "Thanh bên",
-      "tools": "Công cụ"
+      "tools": "Công cụ",
+      "splash": "Khởi động",
+      "alerts": "Thông báo"
     },
     "commandPalette": {
       "title": "Bảng lệnh",
@@ -217,8 +224,8 @@
       "desc": "Vòng tiến độ trên icon tab trình duyệt khi đang tạo ảnh, và dấu tích khi tab nền chạy xong"
     },
     "notification": {
-      "title": "Thông báo trên máy",
-      "desc": "Báo khi tạo ảnh xong lúc trang đang ở nền (trình duyệt sẽ xin quyền)"
+      "title": "Thông báo hệ thống",
+      "desc": "Trình duyệt báo khi một lượt txt2img / img2img xong, kèm ảnh đầu, thời gian chạy và prompt (trình duyệt sẽ hỏi quyền)"
     },
     "localAssets": {
       "title": "Tài nguyên cục bộ",
@@ -248,8 +255,9 @@
     "density": {
       "compact": "Gọn",
       "comfortable": "Thoáng",
-      "desc": "Gọn: thu nhỏ tab, accordion, ô nhập và khoảng cách để chứa được nhiều hơn",
-      "title": "Mật độ"
+      "desc": "Gọn: thu nhỏ tab, accordion, ô nhập và khoảng cách để chứa được nhiều hơn; Cân bằng nằm giữa Gọn và Thoáng",
+      "title": "Mật độ",
+      "balanced": "Cân bằng"
     },
     "surfaceStyle": {
       "desc": "Phẳng: khung trơn. Kính: header và thanh bên mờ, trong suốt. Nổi: thẻ có bóng đổ nhẹ",
@@ -323,6 +331,227 @@
         "title": "Workbench",
         "desc": "Trên màn hình rộng (trên 1600 px): prompt, thông số và kết quả thành ba cột; ở img2img là ảnh đầu vào, prompt phía trên thông số, và kết quả. Cửa sổ hẹp hơn dùng Studio"
       }
+    },
+    "palette": {
+      "title": "Bảng màu",
+      "desc": "Màu nhấn, tông xám và chế độ màu trong một cú bấm",
+      "graphite": "Than chì",
+      "nordic": "Bắc Âu",
+      "mocha": "Mocha",
+      "sage": "Xô thơm",
+      "midnight": "Nửa đêm",
+      "lagoon": "Đầm phá",
+      "rose": "Hồng phấn",
+      "ember": "Than hồng",
+      "aurora": "Cực quang",
+      "sunset": "Hoàng hôn",
+      "rainbow": "Cầu vồng",
+      "candy": "Kẹo ngọt",
+      "tropical": "Nhiệt đới",
+      "citrus": "Cam chanh",
+      "synthwave": "Synthwave"
+    },
+    "colorMode": {
+      "title": "Chế độ màu",
+      "desc": "Đơn sắc: xám thuần. Ánh màu: tông xám nhuốm màu nhấn. Song sắc: thêm màu nhấn thứ hai. Cực quang: song sắc kèm quầng sáng mờ phía sau trang. Cầu vồng: bảy màu dịu cùng độ sáng, mỗi tab một màu",
+      "mono": "Đơn sắc",
+      "tinted": "Ánh màu",
+      "duotone": "Song sắc",
+      "aurora": "Cực quang",
+      "spectrum": "Cầu vồng"
+    },
+    "secondaryColor": {
+      "title": "Màu nhấn thứ hai",
+      "desc": "Màu thứ hai của Song sắc và Cực quang. Để trống: màu bù của màu chủ đạo"
+    },
+    "surfaceCustom": {
+      "title": "Tinh chỉnh bề mặt",
+      "desc": "Tự đặt độ trong suốt, blur, viền, bóng và độ tương phản của panel, đè lên kiểu bề mặt"
+    },
+    "surfaceOpacity": {
+      "title": "Độ đục",
+      "desc": "Panel đặc tới đâu; thấp hơn thì thấy nền phía sau"
+    },
+    "surfaceBlur": {
+      "title": "Blur",
+      "desc": "Độ mờ kính phía sau panel, header và sidebar (0 = không)"
+    },
+    "surfaceBorder": {
+      "title": "Viền",
+      "desc": "0 không viền, 1 mảnh, 2 đậm"
+    },
+    "surfaceShadow": {
+      "title": "Bóng",
+      "desc": "0 không bóng đến 3 sâu"
+    },
+    "surfaceContrast": {
+      "title": "Độ tương phản",
+      "desc": "Panel và viền tách khỏi nền trang tới đâu"
+    },
+    "fontSize": {
+      "title": "Cỡ chữ",
+      "desc": "Cỡ chữ gốc; tiêu đề, nhãn và chữ của Gradio theo đó"
+    },
+    "fontWeight": {
+      "title": "Độ đậm chữ",
+      "desc": "Độ đậm của chữ thường"
+    },
+    "lineHeight": {
+      "title": "Giãn dòng",
+      "desc": "Khoảng cách giữa các dòng chữ"
+    },
+    "logoSize": {
+      "title": "Cỡ logo",
+      "desc": "Cỡ logo ở header và thanh bên"
+    },
+    "logoSpacing": {
+      "title": "Khoảng cách logo",
+      "desc": "Khoảng trống quanh logo"
+    },
+    "iconStroke": {
+      "title": "Nét icon",
+      "desc": "Độ dày nét của icon SVG"
+    },
+    "splashEnabled": {
+      "title": "Màn hình khởi động",
+      "desc": "Splash toàn màn hình khi WebUI khởi động, đến khi theme sẵn sàng. Thay đổi có hiệu lực từ lần mở sau"
+    },
+    "splashBackground": {
+      "title": "Hình nền",
+      "desc": "Ảnh nền dựng sẵn theo màu chủ đạo và màu nhấn thứ hai, hoặc ảnh riêng của bạn",
+      "aurora": "Cực quang",
+      "mesh": "Lưới màu",
+      "minimal": "Tối giản",
+      "nebula": "Tinh vân",
+      "waves": "Sóng",
+      "horizon": "Chân trời",
+      "bokeh": "Bokeh",
+      "image": "Ảnh riêng"
+    },
+    "splashImage": {
+      "title": "Ảnh",
+      "desc": "Dán URL, hoặc tải ảnh lên (thu về 1920px và lưu trong cài đặt theme)",
+      "uploaded": "Ảnh đã tải lên"
+    },
+    "splashImageFit": {
+      "title": "Cách hiển thị",
+      "cover": "Lấp đầy",
+      "contain": "Cả ảnh"
+    },
+    "splashDim": {
+      "title": "Làm tối",
+      "desc": "Làm tối nền để tiêu đề dễ đọc"
+    },
+    "splashTransition": {
+      "title": "Hiệu ứng chuyển cảnh",
+      "desc": "Cách splash biến mất",
+      "fade": "Mờ dần",
+      "zoom": "Phóng to",
+      "slide": "Trượt lên",
+      "blur": "Nhoè",
+      "curtain": "Rèm"
+    },
+    "splashMinTime": {
+      "title": "Thời gian tối thiểu",
+      "desc": "Giữ splash ít nhất chừng này, kể cả khi WebUI tải nhanh hơn. Bấm vào để bỏ qua"
+    },
+    "splashTitle": {
+      "title": "Tiêu đề",
+      "desc": "Để trống: Stable Diffusion"
+    },
+    "splashSubtitle": {
+      "title": "Phụ đề",
+      "desc": "Một dòng dưới tiêu đề (tuỳ chọn)"
+    },
+    "splashShowLogo": {
+      "title": "Logo",
+      "desc": "Logo đã chọn trong Appearance"
+    },
+    "splashShowVersion": {
+      "title": "Thông tin phiên bản",
+      "desc": "Phiên bản Lobe Theme Redux, kèm WebUI và Gradio nếu biết"
+    },
+    "splashPreview": {
+      "title": "Xem trước",
+      "desc": "Chạy thử splash với các cài đặt bên trên, trước khi lưu",
+      "button": "Chạy thử"
+    },
+    "notifyWhen": {
+      "title": "Khi nào",
+      "desc": "Chỉ khi bạn đang ở tab hoặc cửa sổ khác, hoặc luôn luôn",
+      "hidden": "Khi ở nền",
+      "always": "Luôn luôn"
+    },
+    "notifyError": {
+      "title": "Lượt bị lỗi",
+      "desc": "Báo cả khi một lượt bị lỗi (không báo khi bạn bấm Interrupt hay Skip)"
+    },
+    "notifyToast": {
+      "title": "Thẻ trong trang",
+      "desc": "Một thẻ nhỏ ở góc, có ảnh, khi trang đang mở trước mặt"
+    },
+    "soundEnabled": {
+      "title": "Âm báo",
+      "desc": "Phát âm thanh khi một lượt xong"
+    },
+    "soundName": {
+      "title": "Kiểu âm",
+      "desc": "Tạo ngay trong trình duyệt, không cần file; hoặc dùng file riêng",
+      "chime": "Chuông gió",
+      "bell": "Chuông",
+      "soft": "Nhẹ",
+      "pop": "Pop",
+      "arcade": "Arcade",
+      "custom": "File riêng"
+    },
+    "soundCustomUrl": {
+      "title": "File âm thanh",
+      "desc": "Link tới file .mp3, .ogg hoặc .wav, ví dụ /file=C:/sounds/done.mp3"
+    },
+    "soundVolume": {
+      "title": "Âm lượng",
+      "desc": "Độ to của âm báo"
+    },
+    "soundWhen": {
+      "title": "Khi nào",
+      "desc": "Chỉ khi bạn đang ở tab hoặc cửa sổ khác, hoặc luôn luôn",
+      "hidden": "Khi ở nền",
+      "always": "Luôn luôn"
+    },
+    "soundError": {
+      "title": "Lượt bị lỗi",
+      "desc": "Hai nốt trầm khi một lượt bị lỗi"
+    },
+    "soundPreview": {
+      "title": "Nghe thử",
+      "desc": "Phát âm thanh đã chọn",
+      "done": "Xong",
+      "error": "Lỗi"
+    },
+    "statusBar": {
+      "title": "Thanh trạng thái",
+      "desc": "CPU, RAM, tải GPU, VRAM và nhiệt độ trong một cái liếc (tải GPU, nhiệt độ và công suất cần card NVIDIA)"
+    },
+    "statusBarPosition": {
+      "title": "Vị trí",
+      "desc": "Dọc theo đáy trang, hoặc một viên nổi nhỏ",
+      "bottom": "Dưới đáy",
+      "floating": "Nổi"
+    },
+    "statusBarItems": {
+      "title": "Hiển thị",
+      "desc": "Những gì thanh hiển thị, theo thứ tự này",
+      "cpu": "CPU",
+      "ram": "RAM",
+      "gpu": "Tải GPU",
+      "vram": "VRAM",
+      "temp": "Nhiệt độ",
+      "power": "Công suất",
+      "disk": "Ổ đĩa"
+    },
+    "statusBarWarnTemp": {
+      "title": "Ngưỡng nóng",
+      "desc": "Nhiệt độ chuyển vàng khi thấp hơn ngưỡng 10°C và đỏ khi chạm ngưỡng"
     }
   },
   "share": "Chia sẻ",
@@ -515,7 +744,10 @@
       "triggerWords": "Thêm trigger word"
     },
     "notify": {
-      "done": "Đã tạo ảnh xong"
+      "done": "Đã tạo xong",
+      "error": "Tạo ảnh bị lỗi",
+      "images": "ảnh",
+      "seconds": "s"
     },
     "size": {
       "ratio": "Tỉ lệ",
@@ -546,5 +778,13 @@
       "parameters": "Thông số",
       "extensions": "Tiện ích"
     }
+  },
+  "statusBar": {
+    "temp": "Nhiệt",
+    "power": "Công suất",
+    "disk": "Ổ đĩa",
+    "free": "trống",
+    "waiting": "Đang đọc…",
+    "noGpu": "Không thấy GPU"
   }
 }

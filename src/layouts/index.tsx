@@ -6,6 +6,7 @@ import {
 } from '@lobehub/ui';
 import { ConfigProvider } from 'antd';
 import isEqual from 'fast-deep-equal';
+import { adjustHue, mix } from 'polished';
 import qs from 'query-string';
 import { memo, useCallback, useEffect, useMemo } from 'react';
 
@@ -13,7 +14,7 @@ import { webfonts } from '@/app/assets';
 import { neutralScaleFor, primaryScaleFor } from '@/features/Setting/data';
 import { useIsDarkMode } from '@/hooks/useIsDarkMode';
 import { selectors, useAppStore } from '@/store';
-import { appearanceClasses, appearanceFontUrls, appearanceToken } from '@/styles/appearance';
+import { appearanceClasses, appearanceFontUrls, appearanceToken, appearanceVars } from '@/styles/appearance';
 import { kitchenNeutral, kitchenPrimary } from '@/styles/kitchenColors';
 
 const GlobalLayout = memo<DivProps>(({ children }) => {
@@ -37,10 +38,28 @@ const GlobalLayout = memo<DivProps>(({ children }) => {
   useEffect(() => {
     const classes = appearanceClasses(setting);
     document.body.classList.forEach((c) => {
-      if (/^lobe-(corner|density|surface)-/.test(c) && !classes.includes(c)) document.body.classList.remove(c);
+      if (/^lobe-(corner|density|surface|color)-/.test(c) && !classes.includes(c)) document.body.classList.remove(c);
     });
     document.body.classList.add(...classes);
-  }, [setting.cornerStyle, setting.density, setting.surfaceStyle]);
+  }, [setting.cornerStyle, setting.density, setting.surfaceStyle, setting.colorMode, setting.surfaceCustom]);
+
+  // Appearance numbers (surface sliders, font weight, icon stroke) as CSS variables.
+  useEffect(() => {
+    const vars = appearanceVars(setting);
+    for (const name of [...document.body.style].filter((n) => n.startsWith('--lobe-'))) {
+      if (!(name in vars) && !/^--lobe-(primary|secondary)$/.test(name)) document.body.style.removeProperty(name);
+    }
+    for (const [name, value] of Object.entries(vars)) document.body.style.setProperty(name, value);
+  }, [
+    setting.surfaceCustom,
+    setting.surfaceOpacity,
+    setting.surfaceBlur,
+    setting.surfaceBorder,
+    setting.surfaceShadow,
+    setting.surfaceContrast,
+    setting.fontWeight,
+    setting.iconStroke,
+  ]);
 
   // The chosen fonts load even with "Web fonts" off: they are a deliberate choice.
   useEffect(() => {
@@ -56,10 +75,10 @@ const GlobalLayout = memo<DivProps>(({ children }) => {
 
   const appearance = useMemo(
     () => ({ inherit: true, token: appearanceToken(setting) }),
-    [setting.cornerStyle, setting.density, setting.fontFamily, setting.fontMono],
+    [setting.cornerStyle, setting.density, setting.fontFamily, setting.fontMono, setting.fontSize, setting.lineHeight],
   );
 
-  const genCustomToken = useCallback(() => {
+  const genCustomToken = useCallback(({ token }: { token: Record<string, any> }) => {
     let primaryTokens = {};
     let neutralTokens = {};
     if (setting.primaryColor) {
@@ -79,10 +98,58 @@ const GlobalLayout = memo<DivProps>(({ children }) => {
       }
     }
 
+    // Colour modes. The primary as the page will show it, and a second accent:
+    // the one picked, or the primary's complement.
+    const mode = setting.colorMode || 'mono';
+    const primary: string = (primaryTokens as any).colorPrimary || token.colorPrimary;
+    let secondary = primary;
+    let modeTokens: Record<string, string> = {};
+    try {
+      if (mode !== 'mono') {
+        const scale = setting.secondaryColor ? primaryScaleFor(setting.secondaryColor) : undefined;
+        secondary = scale ? scale[themeMode][9] : adjustHue(150, primary);
+        if (mode === 'duotone' || mode === 'aurora' || mode === 'spectrum') {
+          modeTokens = (scale
+            ? generateColorPalette({ appearance: themeMode, scale: scale as any, type: 'Info' })
+            : { colorInfo: secondary, colorInfoText: secondary, colorInfoTextHover: secondary }) as Record<string, string>;
+        }
+        if (mode === 'tinted' || mode === 'aurora') {
+          // surfaces and fills take a little of the primary's hue: no longer plain grey
+          const base = { ...token, ...neutralTokens } as Record<string, string>;
+          const tint = (key: string, amount: number) => {
+            if (base[key]) modeTokens[key] = mix(amount, primary, base[key]);
+          };
+          const strength = themeMode === 'dark' ? 1 : 0.6;
+          tint('colorBgLayout', 0.05 * strength);
+          tint('colorBgContainer', 0.07 * strength);
+          tint('colorBgElevated', 0.08 * strength);
+          tint('colorBorder', 0.14 * strength);
+          tint('colorBorderSecondary', 0.12 * strength);
+        }
+      }
+    } catch {
+      // a colour polished cannot read: stay monochrome
+      modeTokens = {};
+    }
+    document.body.style.setProperty('--lobe-primary', primary);
+    document.body.style.setProperty('--lobe-secondary', secondary);
+
     // Appearance tokens here reach antd-style (createStyles, the Gradio
     // variables); the ConfigProvider below reaches antd's own components.
-    return { ...primaryTokens, ...neutralTokens, ...appearanceToken(setting) };
-  }, [setting.primaryColor, setting.neutralColor, themeMode, setting.cornerStyle, setting.density, setting.fontFamily, setting.fontMono]);
+    return { ...primaryTokens, ...neutralTokens, ...modeTokens, ...appearanceToken(setting) };
+  }, [
+    setting.primaryColor,
+    setting.neutralColor,
+    setting.secondaryColor,
+    setting.colorMode,
+    themeMode,
+    setting.cornerStyle,
+    setting.density,
+    setting.fontFamily,
+    setting.fontMono,
+    setting.fontSize,
+    setting.lineHeight,
+  ]);
 
   return (
     setting && (

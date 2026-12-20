@@ -5,6 +5,7 @@ import { Helmet } from 'react-helmet';
 
 import pkg from '@/../package.json';
 import { Loading } from '@/components';
+import { endSplash } from '@/features/Splash';
 import GlobalLayout from '@/layouts';
 import { useAppStore } from '@/store';
 
@@ -41,6 +42,11 @@ export const Layout = memo<PropsWithChildren>(({ children }) => {
       setCurrentTab();
     });
   }, []);
+
+  // the splash goes once both the WebUI and the theme's settings are in
+  useEffect(() => {
+    if (storeLoading === false && loading === false) endSplash();
+  }, [storeLoading, loading]);
 
   return (
     <Suspense fallback="loading...">

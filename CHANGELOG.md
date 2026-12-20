@@ -6,6 +6,7 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 
 | Version | What it brought |
 | :-- | :-- |
+| [v1.9](#ltr-v19--colour-modes-and-fine-tuning) | Palettes, colour modes, a second accent, Balanced density, fine-tuned surfaces, type and logo settings, start-up splash, alerts with sound, a status bar |
 | [v1.8.1](#ltr-v181--gradio-6-fixes) | Gradio 6 colours, icons and layout on reForge; Forge Neo's Settings page |
 | [v1.8](#ltr-v18--gradio-6) | Gradio 6: reForge (6.33) and Forge Neo's `gradio6` branch, with Gradio 3.41 and 4.40 kept |
 | [v1.7](#ltr-v17--workbench) | Workbench: a three-column layout for wide screens, with img2img's input image beside the controls and the result |
@@ -17,6 +18,27 @@ Lobe Theme Redux (LTR) is a continuation of [Lobe Theme](https://github.com/lobe
 | [v1.1](#ltr-v11--aspect-ratios-and-image-buttons) | Aspect ratios and suggested settings, image buttons under Generate |
 | [v1.0](#ltr-v10--redux-begins) | Forge, Neo and reForge; tab bar, command palette, history, presets, LoRA tools, offline assets |
 | [Lobe Theme](#lobe-theme-original) | The original changelog, up to 3.5.4 |
+
+### LTR v1.9 · Colour modes and fine-tuning
+
+#### ✨ Features
+
+- **Palette** (Theme Settings, Appearance): fifteen ready-made looks (Graphite, Nordic, Mocha, Sage, Midnight, Lagoon, Rosé, Ember, Aurora, Sunset, and the playful Rainbow, Candy, Tropical, Citrus and Synthwave) that set the accent, the tinted greys and the colour mode in one click.
+- **Colour mode** (Theme Settings, Appearance): Mono (the neutral greys, as before), Tinted (panels and borders take a little of the primary colour), Duotone (a second accent for sliders, checkboxes, links, the selected tab and a two-colour Generate button) and Aurora (tinted, with a soft glow of both colours behind the page), and Spectrum: a calm rainbow of seven hues of one lightness, on Generate, a thin line under the header and a different hue for each tab.
+- **Second accent** for Duotone and Aurora: a preset or any colour; unset, it is the primary's complement.
+- **Density** has three steps: Compact, Balanced (new) and Comfortable.
+- **Fine-tune surfaces**: panel opacity, blur, border (none, hairline, strong), shadow (four depths) and contrast, over the Flat / Glass / Elevated style. Aurora lets its glow show through the panels unless the surfaces are set by hand.
+- **Type**: font size, font weight and line height; Gradio's text follows.
+- **Logo**: size and spacing, with a live preview of the header logo and the rail's mark for every logo type, the custom one included.
+- **Icon stroke**: the line weight of the SVG icons.
+- **Start-up splash** (Theme Settings, Splash): a full-screen splash while the WebUI loads, until the theme is ready. Eight backgrounds to pick from a row of previews: Aurora, Mesh, Minimal, Nebula (a star field), Waves, Horizon (a retro sun over a grid) and Bokeh (drifting lights), all in your colours, or your own image (a link or an upload, with fit and dim); the logo, a title and subtitle, a loading bar and the theme, WebUI and Gradio versions; Fade, Zoom, Slide, Blur or Curtain on the way out; a minimum time; a click skips it; a preview button. Off by default.
+- **Alerts** (Theme Settings, Alerts tab): the system notification now carries the first image, the number of images and the time the job took, and can also tell you about failed jobs (never about Interrupt or Skip); it shows only while the page is in the background, or always. While the page is on screen a small card with the image can show in the corner instead.
+- **Sound alert**: Chime, Bell, Soft, Pop or Arcade (made in the browser, no files shipped) or your own sound file; volume, background-only or always, a low two-tone for failed jobs, and buttons to try them.
+- **Status bar**: CPU, RAM, GPU load, VRAM, temperature, power and free disk, with small meters that turn amber and red; along the bottom of the page with the GPU's name, or as a floating pill. You pick what it shows and the temperature that counts as hot. GPU load, temperature and power need an NVIDIA card.
+
+#### 🐛 Fixes
+
+- No horizontal scrollbar under accordion titles on Gradio 6 (reForge): the arrow's rotated box poked past the header.
 
 ### LTR v1.8.1 · Gradio 6 fixes
 

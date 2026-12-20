@@ -12,7 +12,7 @@ import { css } from 'antd-style';
 import type { WebuiSetting } from '@/store';
 
 export type CornerStyle = 'sharp' | 'soft' | 'round';
-export type Density = 'comfortable' | 'compact';
+export type Density = 'comfortable' | 'balanced' | 'compact';
 export type SurfaceStyle = 'flat' | 'glass' | 'elevated';
 
 interface FontDef {
@@ -56,6 +56,21 @@ const RADIUS: Record<CornerStyle, Record<string, number>> = {
 };
 
 const DENSITY: Record<Density, Record<string, number>> = {
+  balanced: {
+    controlHeight: 32,
+    controlHeightLG: 38,
+    controlHeightSM: 26,
+    margin: 14,
+    marginLG: 20,
+    marginSM: 10,
+    marginXS: 7,
+    padding: 14,
+    paddingLG: 20,
+    paddingMD: 16,
+    paddingSM: 10,
+    paddingXL: 26,
+    paddingXS: 7,
+  },
   comfortable: {},
   compact: {
     controlHeight: 30,
@@ -80,6 +95,13 @@ export const appearanceToken = (s: WebuiSetting) => {
     ...RADIUS[s.cornerStyle || 'soft'],
     ...DENSITY[s.density || 'comfortable'],
   };
+  if (s.fontSize && s.fontSize !== 14) {
+    token.fontSize = s.fontSize;
+    token.fontSizeSM = Math.max(10, s.fontSize - 2);
+    token.fontSizeLG = s.fontSize + 2;
+    token.fontSizeXL = s.fontSize + 6;
+  }
+  if (s.lineHeight && s.lineHeight !== 1.57) token.lineHeight = s.lineHeight;
   const font = FONTS[s.fontFamily || 'harmony'];
   if (font?.family) token.fontFamily = `${font.family},${SYSTEM},${EMOJI}`;
   const mono = MONO_FONTS[s.fontMono || 'harmony'];
@@ -98,7 +120,38 @@ export const appearanceClasses = (s: WebuiSetting) => [
   `lobe-corner-${s.cornerStyle || 'soft'}`,
   `lobe-density-${s.density || 'comfortable'}`,
   `lobe-surface-${s.surfaceStyle || 'flat'}`,
+  `lobe-color-${s.colorMode || 'mono'}`,
+  ...(s.surfaceCustom ? ['lobe-surface-custom'] : []),
 ];
+
+const clamp = (v: number | undefined, min: number, max: number, fallback: number) =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
+
+const SHADOWS = [
+  'none',
+  '0 1px 2px rgb(0 0 0 / 10%), 0 4px 12px -8px rgb(0 0 0 / 30%)',
+  '0 1px 2px rgb(0 0 0 / 12%), 0 8px 24px -12px rgb(0 0 0 / 40%)',
+  '0 2px 4px rgb(0 0 0 / 16%), 0 16px 40px -16px rgb(0 0 0 / 55%)',
+];
+
+/** CSS variables on the body for what a body class cannot carry: numbers. */
+export const appearanceVars = (s: WebuiSetting): Record<string, string> => {
+  const vars: Record<string, string> = {
+    '--lobe-font-weight': String(clamp(s.fontWeight, 300, 700, 400)),
+    '--lobe-icon-stroke': String(clamp(s.iconStroke, 1, 3, 2)),
+  };
+  if (s.surfaceCustom) {
+    vars['--lobe-surface-alpha'] = `${clamp(s.surfaceOpacity, 30, 100, 100)}%`;
+    vars['--lobe-surface-blur'] = `${clamp(s.surfaceBlur, 0, 40, 0)}px`;
+    vars['--lobe-surface-border'] = `${[0, 1, 2][clamp(s.surfaceBorder, 0, 2, 1)]}px`;
+    vars['--lobe-surface-shadow'] = SHADOWS[clamp(s.surfaceShadow, 0, 3, 0)];
+    // contrast: how much of the text colour the panels and their borders take
+    const contrast = clamp(s.surfaceContrast, 0, 100, 30);
+    vars['--lobe-surface-lift'] = `${(contrast * 0.08).toFixed(1)}%`;
+    vars['--lobe-surface-edge'] = `${(4 + contrast * 0.2).toFixed(1)}%`;
+  }
+  return vars;
+};
 
 // what keeps its round ::before / ::after with sharp corners: radio dots, spinners, swatches
 const KEEP_ROUND_PSEUDO = [
@@ -174,6 +227,38 @@ export default () => css`
     }
   }
 
+  /* ---- balanced: between compact and comfortable */
+  body.lobe-density-balanced {
+    --layout-gap: 12px;
+    --block-padding: 12px 14px;
+    --block-label-padding: 4px 10px;
+    --input-padding: 8px;
+
+    .label-wrap {
+      padding-block: 4px !important;
+    }
+
+    .gradio-accordion,
+    .input-accordion {
+      padding-block: 12px !important;
+    }
+
+    .tab-nav button,
+    .tab-wrapper button {
+      padding-block: 6px !important;
+    }
+  }
+
+  /* ---- typography and icons: weights the tokens have no slot for */
+  body {
+    font-weight: var(--lobe-font-weight, 400);
+  }
+
+  body svg.lucide,
+  body .lucide {
+    stroke-width: var(--lobe-icon-stroke, 2) !important;
+  }
+
   /* ---- glass: frosted header and side panels (fixed areas only, so the
      blur does not repaint while the page scrolls) */
   body.lobe-surface-glass {
@@ -207,5 +292,190 @@ export default () => css`
         0 1px 2px rgb(0 0 0 / 12%),
         0 8px 24px -12px rgb(0 0 0 / 35%) !important;
     }
+  }
+
+  /* ---- custom surfaces: the sliders override the style's own values.
+     Panels: Gradio blocks, accordions, groups and the theme's side panels. */
+  body.lobe-surface-custom {
+    .gradio-accordion,
+    .input-accordion,
+    .gradio-group,
+    .gradio-box,
+    #txt2img_results,
+    #img2img_results,
+    .draggable-panel,
+    .block.padded:not(.gradio-accordion *, .gradio-group *) {
+      background: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--background-fill-secondary), var(--body-text-color) var(--lobe-surface-lift, 2%))
+          var(--lobe-surface-alpha, 100%),
+        transparent
+      ) !important;
+      border: var(--lobe-surface-border, 1px) solid
+        color-mix(in srgb, var(--body-text-color) var(--lobe-surface-edge, 10%), transparent) !important;
+      box-shadow: var(--lobe-surface-shadow, none) !important;
+    }
+
+    .layout-header,
+    header[class*='header'],
+    .draggable-panel,
+    .draggable-panel-container {
+      backdrop-filter: blur(var(--lobe-surface-blur, 0)) saturate(1.3);
+    }
+
+    .gradio-accordion,
+    .input-accordion,
+    .gradio-group,
+    #txt2img_results,
+    #img2img_results {
+      backdrop-filter: blur(var(--lobe-surface-blur, 0));
+    }
+  }
+
+  /* ---- colour modes. html:root raises them over the tokens (styles/tokens.ts). */
+  html:root body.lobe-color-duotone,
+  html:root body.lobe-color-aurora,
+  html:root body.lobe-color-spectrum {
+    --slider-color: var(--lobe-secondary);
+    --checkbox-background-color-selected: var(--lobe-secondary);
+    --checkbox-border-color-selected: var(--lobe-secondary);
+    --color-accent-soft: color-mix(in srgb, var(--lobe-secondary) 35%, transparent);
+
+    .gradio-button.primary,
+    button.primary,
+    #txt2img_generate,
+    #img2img_generate {
+      background: linear-gradient(110deg, var(--lobe-primary), var(--lobe-secondary)) !important;
+      border-color: transparent !important;
+    }
+
+    .tab-nav button.selected,
+    .tab-wrapper button.selected {
+      border-bottom-color: var(--lobe-secondary) !important;
+    }
+  }
+
+  html:root body.lobe-color-aurora {
+    background:
+      radial-gradient(60vw 50vh at 8% -10%, color-mix(in srgb, var(--lobe-primary) 26%, transparent), transparent 70%),
+      radial-gradient(55vw 55vh at 105% 110%, color-mix(in srgb, var(--lobe-secondary) 22%, transparent), transparent 70%),
+      var(--body-background-fill) !important;
+    background-attachment: fixed !important;
+
+    #root,
+    .gradio-container,
+    gradio-app {
+      background: transparent !important;
+    }
+  }
+
+  /* let the glow show through the panels, unless the surfaces are set by hand */
+  html:root body.lobe-color-aurora:not(.lobe-surface-custom) {
+    .gradio-accordion,
+    .input-accordion,
+    .gradio-group,
+    #txt2img_results,
+    #img2img_results,
+    .draggable-panel {
+      background: color-mix(in srgb, var(--background-fill-secondary) 78%, transparent) !important;
+      backdrop-filter: blur(12px);
+    }
+  }
+
+  /* spectrum: seven hues of one lightness, so the rainbow stays calm */
+  html:root body.lobe-color-spectrum {
+    --lobe-r1: #f07a8a;
+    --lobe-r2: #f5a65b;
+    --lobe-r3: #e3cf5b;
+    --lobe-r4: #7fd18b;
+    --lobe-r5: #5ec8e5;
+    --lobe-r6: #8b9cf7;
+    --lobe-r7: #c08af0;
+    --lobe-rainbow: linear-gradient(
+      100deg,
+      var(--lobe-r1),
+      var(--lobe-r2),
+      var(--lobe-r3),
+      var(--lobe-r4),
+      var(--lobe-r5),
+      var(--lobe-r6),
+      var(--lobe-r7)
+    );
+
+    background:
+      radial-gradient(45vw 45vh at 0% 0%, color-mix(in srgb, var(--lobe-r1) 16%, transparent), transparent 70%),
+      radial-gradient(45vw 45vh at 100% 0%, color-mix(in srgb, var(--lobe-r5) 16%, transparent), transparent 70%),
+      radial-gradient(50vw 40vh at 100% 100%, color-mix(in srgb, var(--lobe-r7) 14%, transparent), transparent 70%),
+      radial-gradient(50vw 40vh at 0% 100%, color-mix(in srgb, var(--lobe-r3) 12%, transparent), transparent 70%),
+      var(--body-background-fill) !important;
+    background-attachment: fixed !important;
+
+    #root,
+    .gradio-container,
+    gradio-app {
+      background: transparent !important;
+    }
+
+    /* a thin rainbow under the header */
+    &::before {
+      content: '';
+      position: fixed;
+      z-index: 1000;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: 2px;
+      background: var(--lobe-rainbow);
+      opacity: 0.9;
+    }
+
+    .gradio-button.primary,
+    button.primary,
+    #txt2img_generate,
+    #img2img_generate {
+      color: #15131c !important;
+      background: var(--lobe-rainbow) !important;
+      background-size: 160% 100% !important;
+      border-color: transparent !important;
+      transition: background-position 600ms ease;
+
+      &:hover {
+        background-position: 100% 0 !important;
+      }
+    }
+
+    /* every tab gets its own hue */
+    .tab-nav button.selected,
+    .tab-wrapper button.selected {
+      border-bottom-color: var(--lobe-tab, var(--lobe-r5)) !important;
+    }
+
+    .tab-nav,
+    .tab-wrapper [role='tablist'] {
+      button:nth-child(7n + 1) { --lobe-tab: var(--lobe-r1); }
+      button:nth-child(7n + 2) { --lobe-tab: var(--lobe-r2); }
+      button:nth-child(7n + 3) { --lobe-tab: var(--lobe-r3); }
+      button:nth-child(7n + 4) { --lobe-tab: var(--lobe-r4); }
+      button:nth-child(7n + 5) { --lobe-tab: var(--lobe-r5); }
+      button:nth-child(7n + 6) { --lobe-tab: var(--lobe-r6); }
+      button:nth-child(7n + 7) { --lobe-tab: var(--lobe-r7); }
+    }
+  }
+
+  html:root body.lobe-color-spectrum:not(.lobe-surface-custom) {
+    .gradio-accordion,
+    .input-accordion,
+    .gradio-group,
+    #txt2img_results,
+    #img2img_results,
+    .draggable-panel {
+      background: color-mix(in srgb, var(--background-fill-secondary) 82%, transparent) !important;
+      backdrop-filter: blur(12px);
+    }
+  }
+
+  /* room for the status bar along the bottom */
+  body.lobe-statusbar #root {
+    box-sizing: border-box;
+    padding-block-end: 26px;
   }
 `;

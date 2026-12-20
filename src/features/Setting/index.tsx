@@ -3,10 +3,12 @@ import { useResponsive, useTheme } from 'antd-style';
 import { memo, useState } from 'react';
 import { Flexbox } from 'react-layout-kit';
 
+import FormAlerts from './Form/Alerts';
 import FormAppearance from './Form/Appearance';
 import Footer from './Form/Footer';
 import FormLayout from './Form/Layout';
 import FormSidebar from './Form/Sidebar';
+import FormSplash from './Form/Splash';
 import FormTools from './Form/Tools';
 import Sidebar, { MobileSidebar, SettingsTabs } from './Sidebar';
 
@@ -25,6 +27,8 @@ const Setting = memo<SettingProps>(({ open, onCancel }) => {
       {tab === SettingsTabs.Appearance && <FormAppearance />}
       {tab === SettingsTabs.Layout && <FormLayout />}
       {tab === SettingsTabs.Sidebar && <FormSidebar />}
+      {tab === SettingsTabs.Splash && <FormSplash />}
+      {tab === SettingsTabs.Alerts && <FormAlerts />}
       {tab === SettingsTabs.Tools && <FormTools />}
     </>
   );

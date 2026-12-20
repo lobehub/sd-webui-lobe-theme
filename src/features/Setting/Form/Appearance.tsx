@@ -1,11 +1,11 @@
 import { Form, Swatches } from '@lobehub/ui';
-import { Button, ColorPicker, Input, Segmented, Select, Switch } from 'antd';
+import { Form as AntForm, Button, ColorPicker, Input, Segmented, Select, Switch } from 'antd';
 import isEqual from 'fast-deep-equal';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Flexbox } from 'react-layout-kit';
 
-import { CustomLogo } from '@/components';
+import { Logo } from '@/components';
 import { type WebuiSetting, selectors, useAppStore } from '@/store';
 import { fontOptions } from '@/styles/appearance';
 
@@ -20,16 +20,24 @@ import {
   settingColor,
 } from './data';
 import LayoutPresetPicker from './LayoutPresetPicker';
+import PalettePicker, { type Palette } from './PalettePicker';
+import ValueSlider from './ValueSlider';
 import { SettingItemGroup } from './types';
 
+const ACCENT_SWATCHES = [
+  '#f43f5e', '#fb923c', '#f59e0b', '#e9c46a', '#a3be8c', '#34d399',
+  '#14b8a6', '#22d3ee', '#38bdf8', '#6366f1', '#8b5cf6', '#c084fc',
+];
+
 interface ColorChooserProps {
+  colors?: string[];
   onChange: (value?: string) => void;
   type: 'primary' | 'neutral';
   value?: string;
 }
 
 /** Preset swatches, plus a picker for any other colour. */
-const ColorChooser = memo<ColorChooserProps>(({ type, value, onChange }) => {
+const ColorChooser = memo<ColorChooserProps>(({ type, value, onChange, colors }) => {
   const { t } = useTranslation();
   const shown = settingColor(type, value);
   return (
@@ -37,7 +45,7 @@ const ColorChooser = memo<ColorChooserProps>(({ type, value, onChange }) => {
       <Flexbox horizontal justify={'flex-end'} wrap={'wrap'}>
         <Swatches
           activeColor={shown}
-          colors={type === 'primary' ? primaryColorsSwatches : neutralColorsSwatches}
+          colors={colors || (type === 'primary' ? primaryColorsSwatches : neutralColorsSwatches)}
           onSelect={(c) => onChange(findCustomThemeName(type, c))}
           size={22}
         />
@@ -73,15 +81,30 @@ const SettingForm = memo(() => {
   const [neutralColor, setNeutralColor] = useState<NeutralColor | undefined>(
     setting.neutralColor || undefined,
   );
+  const [secondaryColor, setSecondaryColor] = useState<PrimaryColor | undefined>(
+    setting.secondaryColor || undefined,
+  );
 
   const { t } = useTranslation();
+  const [form] = AntForm.useForm();
+
+  const onPickPalette = useCallback(
+    (p: Palette) => {
+      setPrimaryColor(p.primaryColor as PrimaryColor | undefined);
+      setNeutralColor(p.neutralColor as NeutralColor | undefined);
+      setSecondaryColor(p.secondaryColor as PrimaryColor | undefined);
+      form.setFieldsValue({ colorMode: p.colorMode });
+      setRawSetting((s) => ({ ...s, colorMode: p.colorMode }));
+    },
+    [form],
+  );
 
   const onFinish = useCallback(
     (value: WebuiSetting) => {
-      onSetSetting({ ...value, neutralColor, primaryColor });
+      onSetSetting({ ...value, neutralColor, primaryColor, secondaryColor });
       location.reload();
     },
-    [primaryColor, neutralColor],
+    [primaryColor, neutralColor, secondaryColor],
   );
 
   const theme: SettingItemGroup = useMemo(
@@ -108,6 +131,16 @@ const SettingForm = memo(() => {
         },
         {
           children: (
+            <PalettePicker
+              onPick={onPickPalette}
+              value={{ colorMode: rawSetting.colorMode, neutralColor, primaryColor, secondaryColor }}
+            />
+          ),
+          desc: t('setting.palette.desc'),
+          label: t('setting.palette.title'),
+        },
+        {
+          children: (
             <ColorChooser onChange={setPrimaryColor} type={'primary'} value={primaryColor} />
           ),
           desc: t('setting.primaryColor.desc'),
@@ -119,6 +152,33 @@ const SettingForm = memo(() => {
           ),
           desc: t('setting.neutralColor.desc'),
           label: t('setting.neutralColor.title'),
+        },
+        {
+          children: (
+            <Segmented
+              options={(['mono', 'tinted', 'duotone', 'aurora', 'spectrum'] as const).map((value) => ({
+                label: t(`setting.colorMode.${value}` as any) as string,
+                value,
+              }))}
+            />
+          ),
+          desc: t('setting.colorMode.desc'),
+          label: t('setting.colorMode.title'),
+          name: 'colorMode',
+        },
+        {
+          children: (
+            <ColorChooser
+              colors={ACCENT_SWATCHES}
+              onChange={setSecondaryColor}
+              type={'primary'}
+              value={secondaryColor}
+            />
+          ),
+          desc: t('setting.secondaryColor.desc'),
+          divider: false,
+          hidden: !['duotone', 'aurora', 'spectrum'].includes(rawSetting.colorMode),
+          label: t('setting.secondaryColor.title'),
         },
         {
           children: (
@@ -138,8 +198,9 @@ const SettingForm = memo(() => {
           children: (
             <Segmented
               options={[
-                { label: t('setting.density.comfortable'), value: 'comfortable' },
                 { label: t('setting.density.compact'), value: 'compact' },
+                { label: t('setting.density.balanced'), value: 'balanced' },
+                { label: t('setting.density.comfortable'), value: 'comfortable' },
               ]}
             />
           ),
@@ -160,6 +221,54 @@ const SettingForm = memo(() => {
           desc: t('setting.surfaceStyle.desc'),
           label: t('setting.surfaceStyle.title'),
           name: 'surfaceStyle',
+        },
+        {
+          children: <Switch />,
+          desc: t('setting.surfaceCustom.desc'),
+          divider: false,
+          label: t('setting.surfaceCustom.title'),
+          name: 'surfaceCustom',
+          valuePropName: 'checked',
+        },
+        {
+          children: <ValueSlider max={100} min={30} step={1} unit={'%'} />,
+          desc: t('setting.surfaceOpacity.desc'),
+          divider: false,
+          hidden: !rawSetting.surfaceCustom,
+          label: t('setting.surfaceOpacity.title'),
+          name: 'surfaceOpacity',
+        },
+        {
+          children: <ValueSlider max={40} min={0} step={1} unit={'px'} />,
+          desc: t('setting.surfaceBlur.desc'),
+          divider: false,
+          hidden: !rawSetting.surfaceCustom,
+          label: t('setting.surfaceBlur.title'),
+          name: 'surfaceBlur',
+        },
+        {
+          children: <ValueSlider max={2} min={0} step={1} />,
+          desc: t('setting.surfaceBorder.desc'),
+          divider: false,
+          hidden: !rawSetting.surfaceCustom,
+          label: t('setting.surfaceBorder.title'),
+          name: 'surfaceBorder',
+        },
+        {
+          children: <ValueSlider max={3} min={0} step={1} />,
+          desc: t('setting.surfaceShadow.desc'),
+          divider: false,
+          hidden: !rawSetting.surfaceCustom,
+          label: t('setting.surfaceShadow.title'),
+          name: 'surfaceShadow',
+        },
+        {
+          children: <ValueSlider max={100} min={0} step={1} />,
+          desc: t('setting.surfaceContrast.desc'),
+          divider: false,
+          hidden: !rawSetting.surfaceCustom,
+          label: t('setting.surfaceContrast.title'),
+          name: 'surfaceContrast',
         },
         {
           children: (
@@ -217,6 +326,27 @@ const SettingForm = memo(() => {
           name: 'fontMono',
         },
         {
+          children: <ValueSlider max={18} min={12} step={1} unit={'px'} />,
+          desc: t('setting.fontSize.desc'),
+          divider: false,
+          label: t('setting.fontSize.title'),
+          name: 'fontSize',
+        },
+        {
+          children: <ValueSlider max={600} min={300} step={50} />,
+          desc: t('setting.fontWeight.desc'),
+          divider: false,
+          label: t('setting.fontWeight.title'),
+          name: 'fontWeight',
+        },
+        {
+          children: <ValueSlider max={1.9} min={1.3} step={0.01} />,
+          desc: t('setting.lineHeight.desc'),
+          divider: false,
+          label: t('setting.lineHeight.title'),
+          name: 'lineHeight',
+        },
+        {
           children: (
             <Select
               options={[
@@ -251,14 +381,51 @@ const SettingForm = memo(() => {
           name: 'logoCustomTitle',
         },
         {
-          children: (
-            <CustomLogo
-              logoCustomTitle={rawSetting.logoCustomTitle}
-              logoCustomUrl={rawSetting.logoCustomUrl}
-            />
-          ),
+          children: <ValueSlider max={200} min={50} step={5} unit={'%'} />,
+          desc: t('setting.logoSize.desc'),
           divider: false,
-          hidden: rawSetting.logoType !== 'custom',
+          label: t('setting.logoSize.title'),
+          name: 'logoSize',
+        },
+        {
+          children: <ValueSlider max={48} min={0} step={1} unit={'px'} />,
+          desc: t('setting.logoSpacing.desc'),
+          divider: false,
+          label: t('setting.logoSpacing.title'),
+          name: 'logoSpacing',
+        },
+        {
+          children: (
+            <Flexbox
+              align={'center'}
+              gap={24}
+              horizontal
+              style={{ border: '1px dashed var(--border-color-primary)', borderRadius: 8, minHeight: 64, padding: '8px 16px' }}
+            >
+              <Logo
+                preview={{
+                  logoCustomTitle: rawSetting.logoCustomTitle,
+                  logoCustomUrl: rawSetting.logoCustomUrl,
+                  logoSize: rawSetting.logoSize,
+                  logoSpacing: rawSetting.logoSpacing,
+                  logoType: rawSetting.logoType,
+                }}
+              />
+              <Logo
+                compact
+                preview={{
+                  logoCustomTitle: rawSetting.logoCustomTitle,
+                  logoCustomUrl: rawSetting.logoCustomUrl,
+                  logoSize: rawSetting.logoSize,
+                  logoSpacing: rawSetting.logoSpacing,
+                  logoType: rawSetting.logoType,
+                }}
+              />
+            </Flexbox>
+          ),
+          desc: t('setting.logoType.previewDesc'),
+          divider: false,
+          hidden: rawSetting.logoType === 'none',
           label: t('setting.logoType.preview'),
         },
         {
@@ -267,6 +434,13 @@ const SettingForm = memo(() => {
           label: t('setting.svgIcons.title'),
           name: 'svgIcon',
           valuePropName: 'checked',
+        },
+        {
+          children: <ValueSlider max={3} min={1} step={0.25} />,
+          desc: t('setting.iconStroke.desc'),
+          divider: false,
+          label: t('setting.iconStroke.title'),
+          name: 'iconStroke',
         },
         {
           children: <Switch />,
@@ -289,14 +463,20 @@ const SettingForm = memo(() => {
     [
       primaryColor,
       neutralColor,
+      secondaryColor,
+      rawSetting.colorMode,
+      rawSetting.surfaceCustom,
       rawSetting.logoType,
       rawSetting.logoCustomTitle,
       rawSetting.logoCustomUrl,
+      rawSetting.logoSize,
+      rawSetting.logoSpacing,
     ],
   );
 
   return (
     <Form
+      form={form}
       id="theme_settings"
       initialValues={setting}
       items={[theme]}
